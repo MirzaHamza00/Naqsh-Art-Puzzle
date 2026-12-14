@@ -7,7 +7,7 @@
 <title>Naqsh: Art Puzzle</title>
 <meta name="claude:search" content="Naqsh: Art Puzzle is a tile-rotating puzzle game with Pakistani and South Asian art styles: truck art, Multani blue tiles, Mughal jaali, Sindhi ajrak, mehndi and neon bazaar. Players tap tiles to turn them until every vine connects, across endless levels with timed hard levels, stars, coins, hints, a shop and daily rewards. Similar to loop and pipe connection puzzles.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0b1f17;--ink:#fff6e3;--sun:#ffc21a;--pink:#ff3d7f;--sky:#27b3e8;--muted:#b9c7b8;--card:#ffffff14}
 *{box-sizing:border-box;min-width:0}
@@ -17,6 +17,10 @@ button{font:inherit;cursor:pointer;color:inherit;-webkit-tap-highlight-color:tra
 body{-webkit-user-select:none;user-select:none;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 [hidden]{display:none!important}
+html[lang=ur] body{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",system-ui,sans-serif}
+html[lang=ar] body{font-family:"Noto Naskh Arabic","Baloo 2",system-ui,sans-serif}
+html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] h3{line-height:1.6}
+#board,.lg,#heroArt,.wc .art{direction:ltr}
 .btn{min-height:48px;padding:0 22px;border-radius:24px;border:2px solid var(--ink);background:transparent;font-weight:700}
 .btn.hl{background:var(--sun);border-color:var(--sun);color:#1b1a17}
 .btn.pk{background:var(--pink);border-color:var(--pink);color:#fff}
@@ -50,7 +54,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
     <path d="M118 8C119 15 121 17 128 18C121 19 119 21 118 28C117 21 115 19 108 18C115 17 117 15 118 8Z" fill="#FFC93C"/>
   </svg>
   <div class="sw">Imaginary <span>Works</span></div>
-  <div class="sp">presents</div>
+  <div class="sp" data-t="presents">presents</div>
 </div>
 
 <style>
@@ -61,7 +65,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .coin{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#ffc21a 55%,#c47f00);display:inline-block;flex:none}
 </style>
 <div class="bar">
-  <button class="home" id="homeBtn" hidden>‹ Home</button>
+  <button class="home" id="homeBtn" hidden data-t="home">⌂ Home</button>
   <span class="sp"></span>
   <button class="pill" id="coinPill" aria-label="Coins, open shop"><i class="coin"></i><span id="coins">0</span></button>
 </div>
@@ -79,7 +83,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 #heroArt svg{width:100%;display:block;border-radius:6px}
 .play{display:block;width:100%;margin:16px 0 0;min-height:64px;border:0;border-radius:32px;background:var(--sun);color:#1b1a17;font-weight:800;font-size:22px;line-height:1.1;box-shadow:0 6px 0 #c47f00}
 .play small{display:block;font-size:14px;font-weight:600}
-.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 .menu button{min-height:76px;border:0;border-radius:18px;background:var(--card);font-weight:800;font-size:16px;line-height:1.2}
 .menu button span{display:block;font-size:26px}
 #dailyCard{margin-top:14px;border-radius:18px;padding:14px 16px;background:linear-gradient(90deg,#7a1340,#c2185b);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -89,16 +93,17 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 <section id="home">
   <div class="hero">
     <div id="heroArt" aria-hidden="true"></div>
-    <h1>Naqsh</h1>
-    <p class="sub2">Art Puzzle</p>
-    <p>Turn the tiles. Join the vines. Light up the art.</p>
+    <h1 data-t="name">Naqsh</h1>
+    <p class="sub2" data-t="artPuzzle">Art Puzzle</p>
+    <p data-t="tagline">Turn the tiles. Join the vines. Light up the art.</p>
   </div>
   <button class="play" id="playBtn">Play<small id="playSub"></small></button>
-  <div id="dailyCard" hidden><div><b>Daily reward</b><br><span id="dailyTxt"></span></div><button class="btn hl" id="claim">Claim</button></div>
+  <div id="dailyCard" hidden><div><b data-t="daily">Daily reward</b><br><span id="dailyTxt"></span></div><button class="btn hl" id="claim" data-t="claim">Claim</button></div>
   <div class="menu">
-    <button id="mWorlds"><span>🗺️</span>Worlds</button>
-    <button id="mShop"><span>🛒</span>Shop</button>
-    <button id="mSet"><span>⚙️</span>Settings</button>
+    <button id="mHow"><span>❓</span><b data-t="howTo">How to play</b></button>
+    <button id="mWorlds"><span>🗺️</span><b data-t="worlds">Worlds</b></button>
+    <button id="mShop"><span>🛒</span><b data-t="shop">Shop</b></button>
+    <button id="mSet"><span>⚙️</span><b data-t="settings">Settings</b></button>
   </div>
 </section>
 
@@ -117,7 +122,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .wc:disabled{opacity:.45;cursor:default}
 </style>
 <section id="worlds" hidden>
-  <h2>Worlds</h2>
+  <h2 data-t="worlds">Worlds</h2>
   <div class="wl" id="wl"></div>
 </section>
 
@@ -158,8 +163,8 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
   <div class="ghead">
     <h2 id="gTitle"></h2>
     <div class="stats">
-      <div class="stat"><b id="taps">0</b><span>Taps</span></div>
-      <div class="stat" id="timeBox" hidden><b id="time">0:00</b><span>Time</span></div>
+      <div class="stat"><b id="taps">0</b><span data-t="taps">Taps</span></div>
+      <div class="stat" id="timeBox" hidden><b id="time">0:00</b><span data-t="time">Time</span></div>
     </div>
   </div>
   <div id="tutBox" hidden aria-live="polite"><b id="tutStep"></b><span id="tutTxt"></span></div>
@@ -168,9 +173,9 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
     <div class="plate" id="plate"></div>
   </div>
   <div class="gctrl">
-    <button class="btn hl" id="hint">💡 Hint <span id="hintLeft"></span></button>
-    <button class="btn" id="reset">Restart</button>
-    <button class="btn" id="skip">Skip <i class="coin"></i> <span id="skipCost"></span></button>
+    <button class="btn hl" id="hint"><b data-t="hint">💡 Hint</b> <span id="hintLeft"></span></button>
+    <button class="btn" id="reset" data-t="restart">Restart</button>
+    <button class="btn" id="skip"><b data-t="skip">Skip</b> <i class="coin"></i> <span id="skipCost"></span></button>
   </div>
 </section>
 
@@ -188,15 +193,16 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border-radius:18px;padding:12px 16px;margin-bottom:10px}
 </style>
 <section id="shop" hidden>
-  <h2>Shop</h2>
+  <h2 data-t="shop">Shop</h2>
   <div class="items" id="items"></div>
-  <p class="note">Ads in this prototype are placeholders that show where real ads would play.</p>
+  <p class="note" data-t="shopNote"></p>
 </section>
 <section id="settings" hidden>
-  <h2>Settings</h2>
-  <div class="row"><span>How to play</span><button class="btn" id="howBtn">Show me</button></div>
-  <div class="row"><span>Sound effects</span><button class="btn" id="sndBtn"></button></div>
-  <div class="row"><span>Reset all progress</span><button class="btn" id="resetAll">Reset</button></div>
+  <h2 data-t="settings">Settings</h2>
+  <div class="row"><span data-t="language">Language</span><button class="btn" id="langBtn"></button></div>
+  <div class="row"><span data-t="howTo">How to play</span><button class="btn" id="howBtn" data-t="showMe">Show me</button></div>
+  <div class="row"><span data-t="sound">Sound effects</span><button class="btn" id="sndBtn"></button></div>
+  <div class="row"><span data-t="resetAll">Reset all progress</span><button class="btn" id="resetAll" data-t="reset">Reset</button></div>
 </section>
 
 <!-- MODALS -->
@@ -225,33 +231,47 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
   <h3 id="wT">Shabash!</h3><div class="stars" id="wStars"></div><p id="wMsg"></p>
   <div class="earn" id="wEarn"></div>
   <div class="cbtns"><button class="main" id="wNext">Next level</button>
-  <div class="two"><button id="wReplay">↻ Replay</button><button id="wHome">⌂ Home</button></div>
-  <button id="wDouble">▶ Watch ad: double coins</button></div>
+  <div class="two"><button id="wReplay" data-t="replay">↻ Replay</button><button id="wHome" data-t="homeB">⌂ Home</button></div>
+  <button id="wDouble" data-t="double">▶ Watch ad: double coins</button></div>
 </div></div>
 <div class="modal" id="mFail" role="dialog" aria-modal="true" aria-labelledby="fT"><div class="card">
-  <h3 id="fT">Time's up!</h3><p>So close. The panel needed a few more turns.</p>
-  <div class="cbtns"><button class="main" id="fMore">+30 seconds <i class="coin"></i> 40</button>
-  <button id="fRetry">↻ Try again</button>
-  <div class="two"><button id="fSkip">Skip level</button><button id="fHome">⌂ Home</button></div></div>
+  <h3 id="fT" data-t="timeUp">Time's up!</h3><p data-t="timeUpMsg">So close.</p>
+  <div class="cbtns"><button class="main" id="fMore"><b data-t="more30">+30 seconds</b> <i class="coin"></i> 40</button>
+  <button id="fRetry" data-t="tryAgain">↻ Try again</button>
+  <div class="two"><button id="fSkip" data-t="skipLevel">Skip level</button><button id="fHome" data-t="homeB">⌂ Home</button></div></div>
 </div></div>
 <div class="modal" id="mPick" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="card">
   <h3 id="pT"></h3><p id="pSub"></p><div class="lg" id="lg"></div>
-  <div class="cbtns"><button id="pClose">Close</button></div>
+  <div class="cbtns"><button id="pClose" data-t="close">Close</button></div>
 </div></div>
 <div class="modal" id="mAd" role="dialog" aria-modal="true" aria-label="Advert"><div class="card">
-  <h3>Advert</h3><div class="adbox">Ad placeholder<br>A real ad plays here</div>
+  <h3 data-t="advert">Advert</h3><div class="adbox" data-t="adPh">Ad placeholder</div>
   <div class="cbtns"><button id="adClose" disabled>Wait <span id="adSec"></span></button></div>
 </div></div>
 <div class="modal" id="mAsk" role="dialog" aria-modal="true" aria-labelledby="aT"><div class="card">
   <h3 id="aT"></h3><p id="aMsg"></p>
-  <div class="cbtns"><button class="main" id="aYes"></button><button id="aNo">Cancel</button></div>
+  <div class="cbtns"><button class="main" id="aYes"></button><button id="aNo" data-t="cancel">Cancel</button></div>
 </div></div>
 <div class="modal" id="mTut" role="dialog" aria-modal="true" aria-labelledby="tuT"><div class="card">
-  <h3 id="tuT">You're ready!</h3>
-  <p>Turn tiles until every vine connects with no loose ends. The whole panel lights up when it's complete.</p>
-  <p style="text-align:left;margin:0 0 14px">⭐ Fewer taps earn more stars<br>💡 2 free hints in every level<br>⏱ Every 5th level is a timed challenge<br>🪙 Coins buy hints and skips</p>
-  <div class="earn"><i class="coin"></i> +25 welcome bonus</div>
-  <div class="cbtns"><button class="main" id="tuGo">Start Level 1</button></div>
+  <h3 id="tuT" data-t="ready">You're ready!</h3>
+  <p data-t="readyMsg"></p>
+  <p id="readyList" style="text-align:start;margin:0 0 14px"></p>
+  <div class="earn"><i class="coin"></i> <b data-t="bonus">+25 welcome bonus</b></div>
+  <div class="cbtns"><button class="main" id="tuGo" data-t="start1">Start Level 1</button></div>
+</div></div>
+<div class="modal" id="mHelp" role="dialog" aria-modal="true" aria-labelledby="hT"><div class="card">
+  <h3 id="hT" data-t="howTo">How to play</h3>
+  <ul id="tipList" style="text-align:start;list-style:none;padding:0;margin:12px 0 16px;line-height:1.5"></ul>
+  <div class="cbtns"><button class="main" id="hTut" data-t="playTut">▶ Play the tutorial</button><button id="hClose" data-t="close">Close</button></div>
+</div></div>
+<div class="modal" id="mLang" role="dialog" aria-modal="true" aria-labelledby="lgT"><div class="card">
+  <h3 id="lgT" style="font-size:24px;line-height:1.5">Choose your language<br>اپنی زبان منتخب کریں<br>اختر لغتك</h3>
+  <div class="cbtns" style="margin-top:14px">
+    <button class="main" data-lang="en">English</button>
+    <button class="main" data-lang="ur" style="font-family:'Noto Nastaliq Urdu',sans-serif;line-height:1.8">اردو</button>
+    <button class="main" data-lang="ar" style="font-family:'Noto Naskh Arabic',sans-serif">العربية</button>
+  </div>
+  <p style="font-size:13px;margin:12px 0 0" id="langSub">You can change this later in Settings.</p>
 </div></div>
 <div id="toast" role="status"></div>
 
@@ -265,6 +285,92 @@ const PER=30,MAXL=99999;
 const ARM={1:"M50 50V-2",2:"M50 50H102",4:"M50 50V102",8:"M50 50H-2"};
 const star=(n,r1,r2,cx=50,cy=50)=>Array.from({length:n*2},(_,i)=>{const a=Math.PI*i/n-Math.PI/2,r=i%2?r2:r1;return (cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1)}).join(" ");
 const petals=(n,cy,rx,ry,fill,st,sw)=>Array.from({length:n},(_,i)=>`<ellipse cx="50" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${st}" stroke-width="${sw}" transform="rotate(${i*360/n} 50 50)"/>`).join("");
+
+/* ---------- LANGUAGES ---------- */
+const LANGS={en:"English",ur:"اردو",ar:"العربية"};
+const I18N={
+en:{presents:"presents",name:"Naqsh",artPuzzle:"Art Puzzle",tagline:"Turn the tiles. Join the vines. Light up the art.",
+ play:"Play",cont:"Continue",daily:"Daily reward",claim:"Claim",worlds:"Worlds",shop:"Shop",settings:"Settings",home:"⌂ Home",
+ taps:"Taps",time:"Time",hint:"💡 Hint",free:"({n} free)",restart:"Restart",skip:"Skip",
+ shopNote:"Ads in this test version are placeholders that show where real ads would play.",
+ howTo:"How to play",showMe:"Show me",sound:"Sound effects",on:"On",off:"Off",language:"Language",resetAll:"Reset all progress",reset:"Reset",
+ win:["","Done!","Shabash!","Kamaal!"],winMsg:"{t} taps · best possible {m}",hintsUsed:" · {n} hints",spare:" · {s}s to spare",replayTag:" (replay)",
+ next:"Next level",nextHard:"Next: ⏱ Hard level",replay:"↻ Replay",homeB:"⌂ Home",double:"▶ Watch ad: double coins",
+ timeUp:"Time's up!",timeUpMsg:"So close. The panel needed a few more turns.",more30:"+30 seconds",tryAgain:"↻ Try again",skipLevel:"Skip level",
+ close:"Close",advert:"Advert",adPh:"Ad placeholder",wait:"Wait",cancel:"Cancel",
+ ready:"You're ready!",readyMsg:"Turn tiles until every vine connects with no loose ends. The whole panel lights up when it's complete.",
+ readyList:["⭐ Fewer taps earn more stars","💡 2 free hints in every level","⏱ Every 5th level is a timed challenge","🪙 Coins buy hints and skips"],
+ bonus:"+25 welcome bonus",start1:"Start Level 1",
+ notEnough:"Not enough coins. Earn more by solving levels.",notEnoughAd:"Not enough coins. Watch an ad in the Shop for free coins.",
+ welcomeBack:"Welcome back! Your progress was kept.",howSub:"Quick tutorial",level:"Level {n}",hard:"⏱ Hard",season:"Season {n}",
+ hintLocked:"This tile was placed by a hint.",tapGlow:"Tap the glowing tile",
+ needHintT:"Need another hint?",needHintM:"You've used your {n} free hints for this level. Get one more for {c} coins?",needHintY:"Get hint for {c} coins",
+ skipT:"Skip level?",skipM:"Move on to level {n} for {c} coins. You won't earn stars here.",skipY:"Skip for {c}",
+ doubled:"Doubled! +{n} more coins",dayStreak:"Day {d} streak · {a} coins",bonus7:" (7-day bonus!)",plusCoins:"+{n} coins!",
+ step:"STEP {a} OF {b}",tut:["Tap the glowing tile to turn it. Each tap turns it a quarter turn.","Nice! Tiles light up when their vines connect. Now turn this corner so the vine keeps going.","Flowers are vine ends: they join on one side only. Tap until the flower connects to the vine.","Now a bigger board, all on your own. Tip: start with the flowers, then work along each vine."],
+ done:"DONE",doneMsg:"Every vine is connected, so the panel lights up!",greatJob:"Great! One more practice board…",
+ lockedW:"🔒 Finish the previous world to unlock",worldInfo:"{sub} · {s}/{p} solved · ★ {st}/{mx}",hardMarks:"⏱ marks hard timed levels",
+ hintsN:"Hints",hintsD:"2 free in every level, then 30 coins each from the Hint button",skipN:"Skip a level",skipD:"Use the Skip button in any level (80, hard 120)",
+ noAdsN:"No ads for 1 day",noAdsD:"Play without ads for 24 hours",adFreeUntil:"Ad-free until {t}",watchN:"Watch an ad",watchD:"Earn 20 free coins",watch:"Watch",
+ plus20:"+20 coins",bought:"Bought: {n}",resetT:"Reset everything?",resetM:"This clears your levels, stars and coins on this device.",resetY:"Yes, reset",resetDone:"Progress reset",
+ langTitle:"Choose your language",langSub:"You can change this later in Settings.",playTut:"▶ Play the tutorial",tipsTitle:"Tips",tips:["Tap a tile to turn it a quarter turn.","A tile lights up when all its vines connect to its neighbours.","Flowers are vine ends: they connect on one side only. Start with them.","Tiles on the edge can never point outside the board.","Solve with fewer taps to earn 3 stars.","Stuck? Every level has 2 free hints.","Every 5th level is timed, so watch the clock."],
+ arts:[["Phool Patti","Truck art"],["Kashi Kari","Multani blue tiles"],["Shahi Jaali","Mughal lattice"],["Ajrak","Sindhi block print"],["Mehndi","Henna patterns"],["Neon Bazaar","City lights at night"]]},
+ur:{presents:"پیش کرتا ہے",name:"نقش",artPuzzle:"آرٹ پزل",tagline:"ٹائلیں گھمائیں، بیلیں جوڑیں، فن کو روشن کریں۔",
+ play:"کھیلیں",cont:"جاری رکھیں",daily:"روزانہ انعام",claim:"وصول کریں",worlds:"دنیائیں",shop:"دکان",settings:"ترتیبات",home:"⌂ ہوم",
+ taps:"ٹیپس",time:"وقت",hint:"💡 اشارہ",free:"({n} مفت)",restart:"دوبارہ شروع",skip:"چھوڑیں",
+ shopNote:"اس ٹیسٹ ورژن میں اشتہارات صرف نمونہ ہیں۔",
+ howTo:"کھیلنے کا طریقہ",showMe:"دکھائیں",sound:"آوازیں",on:"آن",off:"آف",language:"زبان",resetAll:"تمام پیش رفت ختم کریں",reset:"ری سیٹ",
+ win:["","ہو گیا!","شاباش!","کمال!"],winMsg:"{t} ٹیپس · بہترین ممکن {m}",hintsUsed:" · {n} اشارے",spare:" · {s} سیکنڈ باقی",replayTag:" (دوبارہ)",
+ next:"اگلا لیول",nextHard:"اگلا: ⏱ مشکل لیول",replay:"↻ دوبارہ کھیلیں",homeB:"⌂ ہوم",double:"▶ اشتہار دیکھیں: دگنے سکے",
+ timeUp:"وقت ختم!",timeUpMsg:"بس تھوڑا سا رہ گیا تھا۔ پینل کو چند اور موڑ چاہیے تھے۔",more30:"+30 سیکنڈ",tryAgain:"↻ دوبارہ کوشش",skipLevel:"لیول چھوڑیں",
+ close:"بند کریں",advert:"اشتہار",adPh:"اشتہار کی جگہ",wait:"انتظار",cancel:"منسوخ",
+ ready:"آپ تیار ہیں!",readyMsg:"ٹائلیں تب تک گھمائیں جب تک ہر بیل بغیر کھلے سرے کے جڑ نہ جائے۔ مکمل ہونے پر پورا پینل روشن ہو جاتا ہے۔",
+ readyList:["⭐ کم ٹیپس پر زیادہ ستارے","💡 ہر لیول میں 2 مفت اشارے","⏱ ہر پانچواں لیول وقت والا چیلنج ہے","🪙 سکوں سے اشارے اور اسکپ خریدیں"],
+ bonus:"+25 خوش آمدید بونس",start1:"لیول 1 شروع کریں",
+ notEnough:"سکے کافی نہیں۔ لیول حل کر کے مزید کمائیں۔",notEnoughAd:"سکے کافی نہیں۔ مفت سکوں کے لیے دکان میں اشتہار دیکھیں۔",
+ welcomeBack:"خوش آمدید! آپ کی پیش رفت محفوظ ہے۔",howSub:"مختصر رہنمائی",level:"لیول {n}",hard:"⏱ مشکل",season:"سیزن {n}",
+ hintLocked:"یہ ٹائل اشارے سے لگی ہے۔",tapGlow:"چمکتی ٹائل پر ٹیپ کریں",
+ needHintT:"ایک اور اشارہ چاہیے؟",needHintM:"آپ اس لیول کے {n} مفت اشارے استعمال کر چکے ہیں۔ {c} سکوں میں ایک اور لیں؟",needHintY:"{c} سکوں میں اشارہ لیں",
+ skipT:"لیول چھوڑیں؟",skipM:"{c} سکوں میں لیول {n} پر جائیں۔ یہاں ستارے نہیں ملیں گے۔",skipY:"{c} میں چھوڑیں",
+ doubled:"دگنا! مزید +{n} سکے",dayStreak:"مسلسل {d} دن · {a} سکے",bonus7:" (7 دن کا بونس!)",plusCoins:"+{n} سکے!",
+ step:"مرحلہ {a} از {b}",tut:["چمکتی ٹائل پر ٹیپ کر کے اسے گھمائیں۔ ہر ٹیپ اسے چوتھائی چکر گھماتا ہے۔","بہت خوب! بیلیں جڑنے پر ٹائلیں روشن ہو جاتی ہیں۔ اب یہ موڑ گھمائیں تاکہ بیل آگے بڑھے۔","پھول بیل کا سرا ہیں: یہ صرف ایک طرف سے جڑتے ہیں۔ پھول کے بیل سے جڑنے تک ٹیپ کریں۔","اب ایک بڑا بورڈ، خود سے حل کریں۔ مشورہ: پہلے پھولوں سے شروع کریں، پھر ہر بیل کے ساتھ آگے بڑھیں۔"],
+ done:"مکمل",doneMsg:"ہر بیل جڑ گئی، اس لیے پینل روشن ہو گیا!",greatJob:"زبردست! ایک اور مشق بورڈ…",
+ lockedW:"🔒 کھولنے کے لیے پچھلی دنیا مکمل کریں",worldInfo:"{sub} · {s}/{p} حل · ★ {st}/{mx}",hardMarks:"⏱ مشکل وقت والے لیول",
+ hintsN:"اشارے",hintsD:"ہر لیول میں 2 مفت، پھر اشارہ بٹن سے 30 سکے فی اشارہ",skipN:"لیول چھوڑنا",skipD:"کسی بھی لیول میں اسکپ بٹن (80، مشکل 120)",
+ noAdsN:"ایک دن بغیر اشتہار",noAdsD:"24 گھنٹے بغیر اشتہار کھیلیں",adFreeUntil:"{t} تک اشتہار نہیں",watchN:"اشتہار دیکھیں",watchD:"20 مفت سکے کمائیں",watch:"دیکھیں",
+ plus20:"+20 سکے",bought:"خرید لیا: {n}",resetT:"سب کچھ ری سیٹ کریں؟",resetM:"اس سے اس ڈیوائس پر آپ کے لیول، ستارے اور سکے ختم ہو جائیں گے۔",resetY:"ہاں، ری سیٹ کریں",resetDone:"پیش رفت ری سیٹ ہو گئی",
+ langTitle:"اپنی زبان منتخب کریں",langSub:"آپ اسے بعد میں ترتیبات میں بدل سکتے ہیں۔",playTut:"▶ رہنمائی کھیلیں",tipsTitle:"مشورے",tips:["ٹائل پر ٹیپ کریں، یہ چوتھائی چکر گھومے گی۔","جب ٹائل کی تمام بیلیں ساتھ والی ٹائلوں سے جڑ جائیں تو وہ روشن ہو جاتی ہے۔","پھول بیل کا سرا ہیں: یہ صرف ایک طرف سے جڑتے ہیں۔ انہی سے شروع کریں۔","کنارے کی ٹائلیں کبھی بورڈ سے باہر کی طرف نہیں جاتیں۔","کم ٹیپس میں حل کریں اور 3 ستارے پائیں۔","پھنس گئے؟ ہر لیول میں 2 مفت اشارے ہیں۔","ہر پانچواں لیول وقت والا ہے، گھڑی پر نظر رکھیں۔"],
+ arts:[["پھول پتی","ٹرک آرٹ"],["کاشی کاری","ملتانی نیلی ٹائلیں"],["شاہی جالی","مغل جالی"],["اجرک","سندھی بلاک پرنٹ"],["مہندی","مہندی کے نقش"],["نیون بازار","رات کی روشنیاں"]]},
+ar:{presents:"تقدّم",name:"نقش",artPuzzle:"لغز فني",tagline:"أدِر البلاطات، صِل الأغصان، وأضئ الفن.",
+ play:"العب",cont:"متابعة",daily:"المكافأة اليومية",claim:"استلم",worlds:"العوالم",shop:"المتجر",settings:"الإعدادات",home:"⌂ الرئيسية",
+ taps:"نقرات",time:"الوقت",hint:"💡 تلميح",free:"({n} مجانًا)",restart:"إعادة",skip:"تخطَّ",
+ shopNote:"الإعلانات في هذه النسخة التجريبية مجرد نماذج توضح مكان الإعلانات الحقيقية.",
+ howTo:"طريقة اللعب",showMe:"أرني",sound:"المؤثرات الصوتية",on:"تشغيل",off:"إيقاف",language:"اللغة",resetAll:"إعادة ضبط التقدم",reset:"إعادة ضبط",
+ win:["","تمّ!","أحسنت!","رائع!"],winMsg:"{t} نقرات · الأفضل الممكن {m}",hintsUsed:" · {n} تلميحات",spare:" · تبقّى {s} ث",replayTag:" (إعادة)",
+ next:"المستوى التالي",nextHard:"التالي: ⏱ مستوى صعب",replay:"↻ أعد اللعب",homeB:"⌂ الرئيسية",double:"▶ شاهد إعلانًا: ضاعف العملات",
+ timeUp:"انتهى الوقت!",timeUpMsg:"كدت تنجح! احتاجت اللوحة إلى بضع دورات أخرى.",more30:"+30 ثانية",tryAgain:"↻ حاول مجددًا",skipLevel:"تخطَّ المستوى",
+ close:"إغلاق",advert:"إعلان",adPh:"مكان الإعلان",wait:"انتظر",cancel:"إلغاء",
+ ready:"أنت جاهز!",readyMsg:"أدِر البلاطات حتى تتصل كل الأغصان بلا أطراف مفتوحة. تضيء اللوحة كلها عند اكتمالها.",
+ readyList:["⭐ نقرات أقل تعني نجومًا أكثر","💡 تلميحان مجانيان في كل مستوى","⏱ كل مستوى خامس تحدٍّ بوقت محدد","🪙 العملات تشتري التلميحات والتخطي"],
+ bonus:"+25 مكافأة ترحيب",start1:"ابدأ المستوى 1",
+ notEnough:"لا توجد عملات كافية. اربح المزيد بحل المستويات.",notEnoughAd:"لا توجد عملات كافية. شاهد إعلانًا في المتجر لعملات مجانية.",
+ welcomeBack:"مرحبًا بعودتك! تم حفظ تقدمك.",howSub:"شرح سريع",level:"المستوى {n}",hard:"⏱ صعب",season:"الموسم {n}",
+ hintLocked:"وُضعت هذه البلاطة بتلميح.",tapGlow:"انقر على البلاطة المضيئة",
+ needHintT:"تحتاج تلميحًا آخر؟",needHintM:"استخدمت تلميحاتك المجانية ({n}) لهذا المستوى. هل تريد تلميحًا آخر مقابل {c} عملة؟",needHintY:"تلميح مقابل {c} عملة",
+ skipT:"تخطي المستوى؟",skipM:"انتقل إلى المستوى {n} مقابل {c} عملة. لن تحصل على نجوم هنا.",skipY:"تخطَّ مقابل {c}",
+ doubled:"تضاعفت! +{n} عملة إضافية",dayStreak:"سلسلة {d} أيام · {a} عملة",bonus7:" (مكافأة 7 أيام!)",plusCoins:"+{n} عملة!",
+ step:"الخطوة {a} من {b}",tut:["انقر على البلاطة المضيئة لتدويرها. كل نقرة تديرها ربع دورة.","رائع! تضيء البلاطات عندما تتصل أغصانها. أدِر هذه الزاوية ليستمر الغصن.","الزهور أطراف الأغصان: تتصل من جهة واحدة فقط. انقر حتى تتصل الزهرة بالغصن.","والآن لوحة أكبر، حُلّها بنفسك. نصيحة: ابدأ بالزهور ثم تتبّع كل غصن."],
+ done:"تمّ",doneMsg:"اتصلت كل الأغصان فأضاءت اللوحة!",greatJob:"ممتاز! لوحة تدريب أخرى…",
+ lockedW:"🔒 أكمل العالم السابق لفتحه",worldInfo:"{sub} · {s}/{p} محلولة · ★ {st}/{mx}",hardMarks:"⏱ يشير إلى المستويات الصعبة الموقوتة",
+ hintsN:"التلميحات",hintsD:"تلميحان مجانيان في كل مستوى، ثم 30 عملة لكل تلميح",skipN:"تخطي مستوى",skipD:"زر التخطي في أي مستوى (80، الصعب 120)",
+ noAdsN:"بدون إعلانات ليوم",noAdsD:"العب بدون إعلانات لمدة 24 ساعة",adFreeUntil:"بلا إعلانات حتى {t}",watchN:"شاهد إعلانًا",watchD:"اربح 20 عملة مجانًا",watch:"شاهد",
+ plus20:"+20 عملة",bought:"تم الشراء: {n}",resetT:"إعادة ضبط كل شيء؟",resetM:"سيمسح هذا مستوياتك ونجومك وعملاتك على هذا الجهاز.",resetY:"نعم، أعد الضبط",resetDone:"تمت إعادة الضبط",
+ langTitle:"اختر لغتك",langSub:"يمكنك تغييرها لاحقًا من الإعدادات.",playTut:"▶ العب الشرح",tipsTitle:"نصائح",tips:["انقر على البلاطة لتدور ربع دورة.","تضيء البلاطة عندما تتصل كل أغصانها بالبلاطات المجاورة.","الزهور أطراف الأغصان: تتصل من جهة واحدة فقط. ابدأ بها.","بلاطات الحافة لا تشير أبدًا إلى خارج اللوحة.","حُلّ بنقرات أقل لتحصل على 3 نجوم.","علقت؟ في كل مستوى تلميحان مجانيان.","كل مستوى خامس موقوت، فانتبه للساعة."],
+ arts:[["فول بتي","فن الشاحنات"],["كاشي كاري","بلاط ملتان الأزرق"],["الشبكة الملكية","مشربية مغولية"],["أجرك","طباعة سندية"],["حناء","نقوش الحناء"],["سوق النيون","أضواء المدينة ليلًا"]]}
+};
+let lang="en";
+function tx(k,v){let s=(I18N[lang]&&I18N[lang][k]!==undefined)?I18N[lang][k]:I18N.en[k];if(typeof s==="string"&&v)s=s.replace(/\{(\w+)\}/g,(_,x)=>v[x]);return s}
+const artName=i=>tx("arts")[i%6][0],artSub=i=>tx("arts")[i%6][1];
 
 /* ---------- ART STYLES ---------- */
 const ARTS=[
@@ -315,11 +421,12 @@ function tileSVG(m,art,c,cls){
 }
 
 /* ---------- SAVE ---------- */
-const DEF={tut:false,top:1,stars:{},coins:100,hints:3,adFree:0,sound:true,daily:{last:"",streak:0},since:0};
+const DEF={lang:"",tut:false,top:1,stars:{},coins:100,hints:3,adFree:0,sound:true,daily:{last:"",streak:0},since:0};
 let save=JSON.parse(JSON.stringify(DEF));
 try{const s=JSON.parse(localStorage.getItem("phoolpatti2"));if(s)save=Object.assign(save,s)}catch(_){}
 const store=()=>{try{localStorage.setItem("phoolpatti2",JSON.stringify(save))}catch(_){}};
 if(save.top>1&&!save.tut)save.tut=true;
+lang=save.lang||"en";
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 const adFree=()=>save.adFree>Date.now();
 
@@ -349,11 +456,11 @@ const openM=id=>$(id).classList.add("on"),closeM=id=>$(id).classList.remove("on"
 function ask(title,msg,yes,fn){$("aT").textContent=title;$("aMsg").textContent=msg;$("aYes").textContent=yes;ask.fn=fn;openM("mAsk")}
 $("aYes").addEventListener("click",()=>{closeM("mAsk");ask.fn&&ask.fn()});
 $("aNo").addEventListener("click",()=>closeM("mAsk"));
-function spend(n){if(save.coins<n){toast("Not enough coins. Earn more by solving levels.");sfx.bad();return false}save.coins-=n;store();hud();return true}
+function spend(n){if(save.coins<n){toast(tx("notEnough"));sfx.bad();return false}save.coins-=n;store();hud();return true}
 function earn(n){save.coins+=n;store();hud();sfx.coin()}
 function showAd(after){
-  let s=5;$("adSec").textContent=s;$("adClose").disabled=true;$("adClose").firstChild.textContent="Wait ";openM("mAd");
-  const iv=setInterval(()=>{s--;$("adSec").textContent=s;if(s<=0){clearInterval(iv);$("adClose").disabled=false;$("adClose").firstChild.textContent="Close";$("adSec").textContent=""}},1000);
+  let s=5;$("adSec").textContent=s;$("adClose").disabled=true;$("adClose").firstChild.textContent=tx("wait")+" ";openM("mAd");
+  const iv=setInterval(()=>{s--;$("adSec").textContent=s;if(s<=0){clearInterval(iv);$("adClose").disabled=false;$("adClose").firstChild.textContent=tx("close");$("adSec").textContent=""}},1000);
   showAd.after=after;
 }
 $("adClose").addEventListener("click",()=>{closeM("mAd");const f=showAd.after;showAd.after=null;f&&f()});
@@ -405,7 +512,7 @@ function build(l,fresh){
   else if(cur&&cur.L===l&&cur.r&&cur.r.length===n){
     r=cur.r.slice();turns=cur.turns.slice();taps=cur.taps;hintsUsed=cur.hints;extraUsed=cur.extra||0;locked=new Set(cur.locked||[]);
     if(isHard(L)&&cur.time>0)timeLeft=cur.time;
-    toast("Welcome back! Your progress was kept.");
+    toast(tx("welcomeBack"));
   }
   render();
   $("taps").textContent=taps;
@@ -426,7 +533,7 @@ function render(){
   f.classList.remove("win");
   $("plate").textContent=art.plate;
   const w=worldOf(L);
-  if(tut)$("gTitle").innerHTML=`How to play<small>Quick tutorial</small>`;else $("gTitle").innerHTML=`Level ${L}${isHard(L)?'<span class="hardTag">⏱ Hard</span>':""}<small>${art.name}${season(w)>1?" · Season "+season(w):""} · ${lw(L)}/${PER}</small>`;
+  if(tut)$("gTitle").innerHTML=`${tx("howTo")}<small>${tx("howSub")}</small>`;else $("gTitle").innerHTML=`${tx("level",{n:L})}${isHard(L)?`<span class="hardTag">${tx("hard")}</span>`:""}<small>${artName(w)}${season(w)>1?" · "+tx("season",{n:season(w)}):""} · ${lw(L)}/${PER}</small>`;
   $("taps").textContent=0;
   const b=$("board");b.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
   b.innerHTML=base.map((m,i)=>`<button class="t" data-i="${i}" aria-label="Tile ${i+1}, tap to turn">${tileSVG(m,art,pal,"r")}</button>`).join("");
@@ -438,14 +545,14 @@ function okAt(i,cur){
   const x=i%cols,y=Math.floor(i/cols),m=cur[i];
   return DIRS.every(([b,dx,dy,o])=>{const nx=x+dx,ny=y+dy,inside=nx>=0&&ny>=0&&nx<cols&&ny<rows;const nm=inside?cur[ny*cols+nx]:0;return !!(m&b)===!!(inside&&(nm&o))});
 }
-function hintLabel(){const f=FREE_HINTS-hintsUsed;$("hintLeft").innerHTML=f>0?`(${f} free)`:`<i class="coin"></i> ${HINT_COST}`}
+function hintLabel(){const f=FREE_HINTS-hintsUsed;$("hintLeft").innerHTML=f>0?tx("free",{n:f}):`<i class="coin"></i> ${HINT_COST}`}
 const current=()=>base.map((m,i)=>rotN(m,r[i]));
 function light(){const cur=current();let all=true;$("board").querySelectorAll(".t").forEach((el,i)=>{const ok=okAt(i,cur);el.classList.toggle("ok",ok);if(!ok)all=false});return all}
 function turn(i,by=1){
   if(done)return;
   r[i]=(r[i]+by)%4;turns[i]+=by;
   $("board").children[i].querySelector("g.r").style.transform=`rotate(${turns[i]*90}deg)`;
-  if(light()){tut?tutDone():win()}else{tut?tutNext():keep()}
+  if(light()){tut?tutSolved():win()}else{tut?tutNext():keep()}
 }
 let lastEarn=0;
 function win(){
@@ -459,11 +566,11 @@ function win(){
   save.top=Math.max(save.top,Math.min(L+1,MAXL));
   save.coins+=lastEarn;save.since++;store();
   setTimeout(()=>{
-    $("wT").textContent=["","Done!","Shabash!","Kamaal!"][st];
+    $("wT").textContent=tx("win")[st];
     $("wStars").innerHTML=[1,2,3].map(k=>`<span class="${k<=st?"on":""}">★</span>`).join("");
-    $("wMsg").textContent=`${taps} taps · best possible ${minT}${hintsUsed?` · ${hintsUsed} hint${hintsUsed>1?"s":""}`:""}${isHard(L)?` · ${timeLeft}s to spare`:""}`;
-    $("wEarn").innerHTML=`<i class="coin"></i> +${lastEarn}${first?"":" (replay)"}`;
-    $("wDouble").hidden=false;$("wNext").textContent=isHard(L+1)?"Next: ⏱ Hard level":"Next level";
+    $("wMsg").textContent=tx("winMsg",{t:taps,m:minT})+(hintsUsed?tx("hintsUsed",{n:hintsUsed}):"")+(isHard(L)?tx("spare",{s:timeLeft}):"");
+    $("wEarn").innerHTML=`<i class="coin"></i> +${lastEarn}${first?"":tx("replayTag")}`;
+    $("wDouble").hidden=false;$("wNext").textContent=isHard(L+1)?tx("nextHard"):tx("next");
     hud();sfx.coin();openM("mWin");
   },850);
 }
@@ -471,8 +578,8 @@ function maybeAd(then){if(!adFree()&&save.since>=3){save.since=0;store();showAd(
 
 /* ---------- GAME EVENTS ---------- */
 $("board").addEventListener("click",e=>{const t=e.target.closest(".t");if(!t||done)return;
-  if(locked.has(+t.dataset.i)){toast("This tile was placed by a hint.");return}
-  if(tut&&+t.dataset.i!==TUT[tut.s].i){toast("Tap the glowing tile");sfx.bad();return}
+  if(locked.has(+t.dataset.i)){toast(tx("hintLocked"));return}
+  if(tut&&tut.p===1&&+t.dataset.i!==TUT[tut.s].i){toast(tx("tapGlow"));sfx.bad();return}
   taps++;$("taps").textContent=taps;sfx.tick();turn(+t.dataset.i)});
 function useHint(){
   const cur=current();
@@ -493,15 +600,15 @@ function useHint(){
 $("hint").addEventListener("click",()=>{
   if(done)return;
   if(hintsUsed<FREE_HINTS){useHint();return}
-  ask("Need another hint?",`You've used your ${FREE_HINTS} free hints for this level. Get one more for ${HINT_COST} coins?`,`Get hint for ${HINT_COST} coins`,()=>{if(save.coins<HINT_COST){toast("Not enough coins. Watch an ad in the Shop for free coins.");sfx.bad();return}if(spend(HINT_COST))useHint()});
+  ask(tx("needHintT"),tx("needHintM",{n:FREE_HINTS,c:HINT_COST}),tx("needHintY",{c:HINT_COST}),()=>{if(save.coins<HINT_COST){toast(tx("notEnoughAd"));sfx.bad();return}if(spend(HINT_COST))useHint()});
 });
 $("reset").addEventListener("click",()=>tut?startTut():build(L,true));
-function doSkip(){const c=skipCost(L);ask("Skip level?",`Move on to level ${L+1} for ${c} coins. You won't earn stars here.`,`Skip for ${c}`,()=>{if(spend(c)){closeM("mFail");save.cur=null;save.top=Math.max(save.top,L+1);store();build(L+1)}})}
+function doSkip(){const c=skipCost(L);ask(tx("skipT"),tx("skipM",{n:L+1,c}),tx("skipY",{c}),()=>{if(spend(c)){closeM("mFail");save.cur=null;save.top=Math.max(save.top,L+1);store();build(L+1)}})}
 $("skip").addEventListener("click",doSkip);
 $("wNext").addEventListener("click",()=>{closeM("mWin");maybeAd(()=>build(L+1))});
 $("wReplay").addEventListener("click",()=>{closeM("mWin");build(L,true)});
 $("wHome").addEventListener("click",()=>{closeM("mWin");show("home")});
-$("wDouble").addEventListener("click",()=>{closeM("mWin");showAd(()=>{earn(lastEarn);toast(`Doubled! +${lastEarn} more coins`);$("wDouble").hidden=true;openM("mWin")})});
+$("wDouble").addEventListener("click",()=>{closeM("mWin");showAd(()=>{earn(lastEarn);toast(tx("doubled",{n:lastEarn}));$("wDouble").hidden=true;openM("mWin")})});
 $("fMore").addEventListener("click",()=>{if(spend(40)){closeM("mFail");timeLeft=30;extraUsed++;done=false;showTime();keep();tid=setInterval(tick,1000)}});
 $("fRetry").addEventListener("click",()=>{closeM("mFail");build(L,true)});
 $("fSkip").addEventListener("click",doSkip);
@@ -513,45 +620,59 @@ function drawHome(){
   const masks=[6,10,14,10,12, 7,15,11,15,13, 3,5,13,5,9, 6,14,11,14,12, 3,10,11,10,9];
   const set=[0,1,2,3,4].map(k=>ARTS[k%NW]);
   $("heroArt").innerHTML=masks.map((m,i)=>{const ar=ARTS[Math.floor(i/5)%NW];return tileSVG(m,ar,ar.pals[0])}).join("");
-  $("playBtn").firstChild.textContent=save.cur?"Continue":"Play";
-  $("playSub").textContent=`Level ${nl} · ${a.name}${isHard(nl)?" · ⏱ Hard":""}`;
+  $("playBtn").firstChild.textContent=save.cur?tx("cont"):tx("play");
+  $("playSub").textContent=`${tx("level",{n:nl})} · ${artName(worldOf(nl))}${isHard(nl)?" · "+tx("hard"):""}`;
   const d=save.daily;const t=today();
   if(d.last!==t){const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate();
     const streak=d.last===ys?d.streak+1:1;const amt=streak%7===0?150:Math.min(25+10*(streak-1),85);
-    $("dailyTxt").textContent=`Day ${streak} streak · ${amt} coins${streak%7===0?" (7-day bonus!)":""}`;
+    $("dailyTxt").textContent=tx("dayStreak",{d:streak,a:amt})+(streak%7===0?tx("bonus7"):"");
     $("dailyCard").hidden=false;drawHome.claim={streak,amt};
   }else $("dailyCard").hidden=true;
 }
-$("claim").addEventListener("click",()=>{const c=drawHome.claim;if(!c)return;save.daily={last:today(),streak:c.streak};earn(c.amt);toast(`+${c.amt} coins!`);drawHome()});
+$("claim").addEventListener("click",()=>{const c=drawHome.claim;if(!c)return;save.daily={last:today(),streak:c.streak};earn(c.amt);toast(tx("plusCoins",{n:c.amt}));drawHome()});
 $("playBtn").addEventListener("click",()=>{show("game");if(!save.tut){startTut();return}build(save.cur?save.cur.L:save.top)});
 $("howBtn").addEventListener("click",()=>{show("game");startTut()});
 /* ---------- TUTORIAL ---------- */
-const TUT=[
- {i:1,t:"Tap the glowing tile to turn it. Each tap turns it a quarter turn."},
- {i:2,t:"Nice! Tiles light up when their vines connect. Now turn this corner so the vine keeps going."},
- {i:3,t:"Flowers are vine ends: they join on one side only. Tap until the flower connects to the vine."}
-];
+const TUT=[{i:1},{i:2},{i:3}];
+const TUT_STEPS=4;
+function setBoard(c,rw,b,rr){cols=c;rows=rw;base=b;r=rr;turns=r.slice();taps=0;hintsUsed=0;done=false;extraUsed=0;locked=new Set();
+  minT=r.reduce((s,k,i)=>{for(let q=0;q<4;q++)if(rotN(base[i],k+q)===base[i])return s+q;return s},0)}
 function startTut(){
   stopTimer();closeM("mTut");
-  tut={s:0};L=1;cols=3;rows=2;art=ARTS[0];pal=art.pals[0];
-  base=[2,10,12,2,10,9];r=[0,1,3,2,0,0];turns=r.slice();
-  taps=0;hintsUsed=0;done=false;extraUsed=0;locked=new Set();minT=4;
+  tut={s:0,p:1};L=1;art=ARTS[0];pal=art.pals[0];
+  setBoard(3,2,[2,10,12,2,10,9],[0,1,3,2,0,0]);
   $("timeBox").hidden=true;$("hint").hidden=true;$("skip").hidden=true;$("tutBox").hidden=false;
   render();tutShow();
 }
 function tutShow(){
+  if(tut.p===2){
+    $("tutStep").textContent=tx("step",{a:TUT_STEPS,b:TUT_STEPS});$("tutTxt").textContent=tx("tut")[3];
+    $("board").querySelectorAll(".t").forEach(el=>el.classList.remove("tutT"));return;
+  }
   const st=TUT[tut.s];
-  $("tutStep").textContent=`STEP ${tut.s+1} OF ${TUT.length}`;$("tutTxt").textContent=st.t;
+  $("tutStep").textContent=tx("step",{a:tut.s+1,b:TUT_STEPS});$("tutTxt").textContent=tx("tut")[tut.s];
   $("board").querySelectorAll(".t").forEach((el,i)=>el.classList.toggle("tutT",i===st.i));
 }
 function tutNext(){
+  if(tut.p===2)return;
   const i=TUT[tut.s].i;
   if(rotN(base[i],r[i])===base[i]&&tut.s<TUT.length-1){tut.s++;sfx.coin();tutShow()}
 }
+function tutSolved(){
+  if(tut.p===1){
+    done=true;$("board").querySelectorAll(".t").forEach(el=>el.classList.remove("tutT"));
+    $("frame").classList.add("win");sfx.win();
+    $("tutStep").textContent=tx("done");$("tutTxt").textContent=tx("greatJob");
+    setTimeout(()=>{if(!tut)return;tut.p=2;art=ARTS[0];pal=art.pals[1];
+      setBoard(3,3,[2,14,12,6,13,1,1,3,8],[2,1,3,1,2,0,2,1,3]);render();tutShow()},1400);
+    return;
+  }
+  tutDone();
+}
 function tutDone(){
-  done=true;$("board").querySelectorAll(".t").forEach(el=>el.classList.remove("tutT"));
+  done=true;
   $("frame").classList.add("win");sfx.win();
-  $("tutStep").textContent="DONE";$("tutTxt").textContent="Every vine is connected, so the panel lights up!";
+  $("tutStep").textContent=tx("done");$("tutTxt").textContent=tx("doneMsg");
   const first=!save.tut;save.tut=true;if(first)save.coins+=25;store();hud();
   $("mTut").querySelector(".earn").hidden=!first;
   setTimeout(()=>openM("mTut"),900);
@@ -570,13 +691,13 @@ function drawWorlds(){
     const a=ARTS[w%NW],s=season(w),from=w*PER+1,locked=from>save.top;
     let solved=0,stars=0;for(let l=from;l<from+PER;l++){if(save.stars[l]){solved++;stars+=save.stars[l]}}
     const art=[3,10,6,13].map((m,i)=>tileSVG(m,a,a.pals[i%a.pals.length])).join("");
-    return `<button class="wc" data-w="${w}" ${locked?"disabled":""}><div class="art">${art}</div><div style="flex:1"><b>${a.name}${s>1?" · Season "+s:""}</b><span>${locked?"🔒 Finish the previous world to unlock":`${a.sub} · ${solved}/${PER} solved · ★ ${stars}/${PER*3}`}</span><div class="prog"><i style="width:${solved/PER*100}%"></i></div></div></button>`;
+    return `<button class="wc" data-w="${w}" ${locked?"disabled":""}><div class="art">${art}</div><div style="flex:1"><b>${artName(w)}${s>1?" · "+tx("season",{n:s}):""}</b><span>${locked?tx("lockedW"):tx("worldInfo",{sub:artSub(w),s:solved,p:PER,st:stars,mx:PER*3})}</span><div class="prog"><i style="width:${solved/PER*100}%"></i></div></div></button>`;
   }).join("");
 }
 $("wl").addEventListener("click",e=>{const b=e.target.closest(".wc");if(!b||b.disabled)return;openWorld(+b.dataset.w)});
 function openWorld(w){
   const a=ARTS[w%NW],from=w*PER+1;
-  $("pT").textContent=a.name+(season(w)>1?" · S"+season(w):"");$("pSub").textContent=`${a.sub} · ⏱ marks hard timed levels`;
+  $("pT").textContent=artName(w)+(season(w)>1?" · "+tx("season",{n:season(w)}):"");$("pSub").textContent=`${artSub(w)} · ${tx("hardMarks")}`;
   $("lg").innerHTML=Array.from({length:PER},(_,k)=>{const l=from+k,s=save.stars[l]||0;
     return `<button data-l="${l}" class="${isHard(l)?"hard":""}" ${l>save.top?"disabled":""}>${isHard(l)?"⏱":""}${k+1}<small>${"★".repeat(s)||"&nbsp;"}</small></button>`}).join("");
   openM("mPick");
@@ -586,29 +707,56 @@ $("pClose").addEventListener("click",()=>closeM("mPick"));
 
 /* ---------- SHOP ---------- */
 const ITEMS=[
- {ic:"💡",n:"Hints",d:"2 free in every level, then 30 coins each from the Hint button",cost:0},
- {ic:"⏭️",n:"Skip a level",d:"Use the Skip button in any level (80, hard 120)",cost:0},
- {ic:"🚫",n:"No ads for 1 day",d:"",cost:200,buy:()=>{save.adFree=Math.max(Date.now(),save.adFree)+864e5}},
- {ic:"▶",n:"Watch an ad",d:"Earn 20 free coins",cost:-20}
+ {ic:"💡",n:"hintsN",d:"hintsD",cost:0},
+ {ic:"⏭️",n:"skipN",d:"skipD",cost:0},
+ {ic:"🚫",n:"noAdsN",d:"noAdsD",cost:200,buy:()=>{save.adFree=Math.max(Date.now(),save.adFree)+864e5}},
+ {ic:"▶",n:"watchN",d:"watchD",cost:-20}
 ];
 function drawShop(){
   $("items").innerHTML=ITEMS.map((it,i)=>{
-    const d=i===2?(adFree()?`Ad-free until ${new Date(save.adFree).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}`:"Play without ads for 24 hours"):it.d;
-    const btn=it.cost>0?`<button class="btn hl" data-i="${i}"><i class="coin"></i>${it.cost}</button>`:it.cost<0?`<button class="btn pk" data-i="${i}">Watch</button>`:"";
-    return `<div class="item"><span class="ic">${it.ic}</span><div><b>${it.n}</b><span>${d}</span></div>${btn}</div>`}).join("");
+    const d=i===2&&adFree()?tx("adFreeUntil",{t:new Date(save.adFree).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}):tx(it.d);
+    const btn=it.cost>0?`<button class="btn hl" data-i="${i}"><i class="coin"></i>${it.cost}</button>`:it.cost<0?`<button class="btn pk" data-i="${i}">${tx("watch")}</button>`:"";
+    return `<div class="item"><span class="ic">${it.ic}</span><div><b>${tx(it.n)}</b><span>${d}</span></div>${btn}</div>`}).join("");
 }
 $("items").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const it=ITEMS[+b.dataset.i];
-  if(it.cost<0){showAd(()=>{earn(20);toast("+20 coins");drawShop()});return}
-  if(spend(it.cost)){it.buy();store();hud();sfx.coin();toast("Bought: "+it.n);drawShop()}});
+  if(it.cost<0){showAd(()=>{earn(20);toast(tx("plus20"));drawShop()});return}
+  if(spend(it.cost)){it.buy();store();hud();sfx.coin();toast(tx("bought",{n:tx(it.n)}));drawShop()}});
 
 /* ---------- SETTINGS ---------- */
-function drawSet(){$("sndBtn").textContent=save.sound?"On":"Off"}
+function drawSet(){$("sndBtn").textContent=save.sound?tx("on"):tx("off");$("langBtn").textContent=LANGS[lang]}
 $("sndBtn").addEventListener("click",()=>{save.sound=!save.sound;store();drawSet();sfx.tick()});
-$("resetAll").addEventListener("click",()=>ask("Reset everything?","This clears your levels, stars and coins on this device.","Yes, reset",()=>{save=JSON.parse(JSON.stringify(DEF));store();show("home");toast("Progress reset")}));
+$("resetAll").addEventListener("click",()=>ask(tx("resetT"),tx("resetM"),tx("resetY"),()=>{const keepLang=save.lang;save=JSON.parse(JSON.stringify(DEF));save.lang=keepLang;save.tut=true;store();show("home");toast(tx("resetDone"))}));
 
-document.addEventListener("keydown",e=>{if(e.key==="Escape")["mPick","mAsk"].forEach(closeM)});
-hud();show("home");
-const sp=$("splash"),hideS=()=>{sp.classList.add("out");setTimeout(()=>sp.remove(),600)};
+function applyLang(){
+  document.documentElement.lang=lang;document.documentElement.dir=(lang==="en")?"ltr":"rtl";
+  document.querySelectorAll("[data-t]").forEach(el=>{const v=tx(el.dataset.t);if(typeof v==="string")el.textContent=v});
+  $("readyList").innerHTML=tx("readyList").map(x=>x.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))).join("<br>");
+  $("langSub").textContent=tx("langSub");
+  $("tipList").innerHTML=tx("tips").map(x=>"<li style='margin-bottom:6px'>🌸 "+x.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))+"</li>").join("");
+  hud();
+  const v=["home","worlds","shop","settings","game"].find(id=>!$(id).hidden);
+  if(v==="game"){render();if(tut)tutShow()}else if(v)show(v);
+}
+function setLang(l){lang=l;save.lang=l;store();applyLang()}
+$("mLang").addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(!b)return;closeM("mLang");setLang(b.dataset.lang)});
+$("langBtn").addEventListener("click",()=>openM("mLang"));
+$("mHow").addEventListener("click",()=>openM("mHelp"));
+$("hClose").addEventListener("click",()=>closeM("mHelp"));
+$("hTut").addEventListener("click",()=>{closeM("mHelp");show("game");startTut()});
+/* ---------- PHONE BACK BUTTON ---------- */
+function onBack(minimize){
+  if($("mAd").classList.contains("on"))return;
+  if($("mLang").classList.contains("on")){if(save.lang)closeM("mLang");return}
+  const open=[...document.querySelectorAll(".modal.on")];
+  if(open.length){open.forEach(m=>m.classList.remove("on"));if($("game").hidden)return;show("home");return}
+  if($("home").hidden){show("home");return}
+  minimize&&minimize();
+}
+try{const capApp=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
+  if(capApp)capApp.addListener("backButton",()=>onBack(()=>capApp.minimizeApp()))}catch(_){}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")onBack()});
+applyLang();hud();show("home");
+const sp=$("splash"),hideS=()=>{if(!sp.isConnected)return;sp.classList.add("out");setTimeout(()=>sp.remove(),600);if(!save.lang)setTimeout(()=>openM("mLang"),350)};
 sp.addEventListener("click",hideS);setTimeout(hideS,2300);
 }
 </script>
