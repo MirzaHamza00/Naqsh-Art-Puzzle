@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#3B2C85">
 <title>Naqsh: Art Puzzle</title>
 <meta name="claude:search" content="Naqsh: Art Puzzle is a tile-rotating puzzle game with Pakistani and South Asian art styles: truck art, Multani blue tiles, Mughal jaali, Sindhi ajrak, mehndi and neon bazaar. Players tap tiles to turn them until every vine connects, across endless levels with timed hard levels, stars, coins, hints, a shop and daily rewards. Similar to loop and pipe connection puzzles.">
@@ -14,7 +14,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip;min-height:100vh;
 background-image:radial-gradient(circle at 15% 8%,#16402e 0,transparent 45%),radial-gradient(circle at 85% 92%,#3a1530 0,transparent 45%)}
 button{font:inherit;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
-body{-webkit-user-select:none;user-select:none}
+body{-webkit-user-select:none;user-select:none;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 [hidden]{display:none!important}
 .btn{min-height:48px;padding:0 22px;border-radius:24px;border:2px solid var(--ink);background:transparent;font-weight:700}
@@ -147,6 +147,10 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 @keyframes glow{50%{filter:brightness(1.35)}}
 .plate{position:relative;z-index:1;text-align:center;margin-top:8px;font-weight:800;letter-spacing:.5px;color:var(--plate);font-size:15px}
 .gctrl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.t.tutT{filter:none;box-shadow:inset 0 0 0 5px #fff;animation:tp 1s ease-in-out infinite}
+@keyframes tp{50%{box-shadow:inset 0 0 0 5px #ffc21a;transform:scale(.94)}}
+#tutBox{background:var(--sun);color:#1b1a17;border-radius:16px;padding:12px 16px;margin-bottom:12px;font-size:16px;line-height:1.35}
+#tutBox b{display:block;font-size:13px;color:#7a5600;letter-spacing:.5px}
 #toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:#1b1a17;padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90vw;text-align:center}
 #toast.on{opacity:1}
 </style>
@@ -158,6 +162,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
       <div class="stat" id="timeBox" hidden><b id="time">0:00</b><span>Time</span></div>
     </div>
   </div>
+  <div id="tutBox" hidden aria-live="polite"><b id="tutStep"></b><span id="tutTxt"></span></div>
   <div class="frame" id="frame">
     <div class="inner"><div id="board" role="grid" aria-label="Puzzle board"></div></div>
     <div class="plate" id="plate"></div>
@@ -189,6 +194,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 </section>
 <section id="settings" hidden>
   <h2>Settings</h2>
+  <div class="row"><span>How to play</span><button class="btn" id="howBtn">Show me</button></div>
   <div class="row"><span>Sound effects</span><button class="btn" id="sndBtn"></button></div>
   <div class="row"><span>Reset all progress</span><button class="btn" id="resetAll">Reset</button></div>
 </section>
@@ -239,6 +245,13 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 <div class="modal" id="mAsk" role="dialog" aria-modal="true" aria-labelledby="aT"><div class="card">
   <h3 id="aT"></h3><p id="aMsg"></p>
   <div class="cbtns"><button class="main" id="aYes"></button><button id="aNo">Cancel</button></div>
+</div></div>
+<div class="modal" id="mTut" role="dialog" aria-modal="true" aria-labelledby="tuT"><div class="card">
+  <h3 id="tuT">You're ready!</h3>
+  <p>Turn tiles until every vine connects with no loose ends. The whole panel lights up when it's complete.</p>
+  <p style="text-align:left;margin:0 0 14px">⭐ Fewer taps earn more stars<br>💡 2 free hints in every level<br>⏱ Every 5th level is a timed challenge<br>🪙 Coins buy hints and skips</p>
+  <div class="earn"><i class="coin"></i> +25 welcome bonus</div>
+  <div class="cbtns"><button class="main" id="tuGo">Start Level 1</button></div>
 </div></div>
 <div id="toast" role="status"></div>
 
@@ -302,10 +315,11 @@ function tileSVG(m,art,c,cls){
 }
 
 /* ---------- SAVE ---------- */
-const DEF={top:1,stars:{},coins:100,hints:3,adFree:0,sound:true,daily:{last:"",streak:0},since:0};
+const DEF={tut:false,top:1,stars:{},coins:100,hints:3,adFree:0,sound:true,daily:{last:"",streak:0},since:0};
 let save=JSON.parse(JSON.stringify(DEF));
 try{const s=JSON.parse(localStorage.getItem("phoolpatti2"));if(s)save=Object.assign(save,s)}catch(_){}
 const store=()=>{try{localStorage.setItem("phoolpatti2",JSON.stringify(save))}catch(_){}};
+if(save.top>1&&!save.tut)save.tut=true;
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 const adFree=()=>save.adFree>Date.now();
 
@@ -363,9 +377,10 @@ const skipCost=l=>isHard(l)?120:80;
 
 /* ---------- GAME STATE ---------- */
 const FREE_HINTS=2,HINT_COST=30;
-let L=1,cols,rows,base,r,turns,taps,minT,hintsUsed,done,art,pal,timeLeft=0,timeTotal=0,tid=null,extraUsed=0,locked=new Set();
+let tut=null,L=1,cols,rows,base,r,turns,taps,minT,hintsUsed,done,art,pal,timeLeft=0,timeTotal=0,tid=null,extraUsed=0,locked=new Set();
 
 function build(l,fresh){
+  tut=null;$("tutBox").hidden=true;$("hint").hidden=false;$("skip").hidden=false;
   L=l;const [c,rw,loop]=dims(l);cols=c;rows=rw;art=artOf(l);pal=art.pals[(lw(l)-1)%art.pals.length];
   const rand=rng(l*7919+13),n=cols*rows;
   base=new Array(n).fill(0);
@@ -399,7 +414,7 @@ function build(l,fresh){
   else $("timeBox").hidden=true;
   keep();
 }
-function keep(){if(done)return;save.cur={L,r,turns,taps,hints:hintsUsed,extra:extraUsed,locked:[...locked],time:timeLeft};store()}
+function keep(){if(done||tut)return;save.cur={L,r,turns,taps,hints:hintsUsed,extra:extraUsed,locked:[...locked],time:timeLeft};store()}
 function stopTimer(){clearInterval(tid);tid=null}
 function showTime(){const m=Math.floor(timeLeft/60),s=timeLeft%60;$("time").textContent=m+":"+String(s).padStart(2,"0");$("timeBox").classList.toggle("warn",timeLeft<=10)}
 function tick(){if(done)return stopTimer();timeLeft--;showTime();if(timeLeft%5===0)keep();if(timeLeft<=5&&timeLeft>0)beep(880,.06,"square",.04);if(timeLeft<=0){stopTimer();done=true;save.cur=null;store();sfx.fail();openM("mFail")}}
@@ -411,7 +426,7 @@ function render(){
   f.classList.remove("win");
   $("plate").textContent=art.plate;
   const w=worldOf(L);
-  $("gTitle").innerHTML=`Level ${L}${isHard(L)?'<span class="hardTag">⏱ Hard</span>':""}<small>${art.name}${season(w)>1?" · Season "+season(w):""} · ${lw(L)}/${PER}</small>`;
+  if(tut)$("gTitle").innerHTML=`How to play<small>Quick tutorial</small>`;else $("gTitle").innerHTML=`Level ${L}${isHard(L)?'<span class="hardTag">⏱ Hard</span>':""}<small>${art.name}${season(w)>1?" · Season "+season(w):""} · ${lw(L)}/${PER}</small>`;
   $("taps").textContent=0;
   const b=$("board");b.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
   b.innerHTML=base.map((m,i)=>`<button class="t" data-i="${i}" aria-label="Tile ${i+1}, tap to turn">${tileSVG(m,art,pal,"r")}</button>`).join("");
@@ -430,7 +445,7 @@ function turn(i,by=1){
   if(done)return;
   r[i]=(r[i]+by)%4;turns[i]+=by;
   $("board").children[i].querySelector("g.r").style.transform=`rotate(${turns[i]*90}deg)`;
-  if(light())win();else keep();
+  if(light()){tut?tutDone():win()}else{tut?tutNext():keep()}
 }
 let lastEarn=0;
 function win(){
@@ -457,6 +472,7 @@ function maybeAd(then){if(!adFree()&&save.since>=3){save.since=0;store();showAd(
 /* ---------- GAME EVENTS ---------- */
 $("board").addEventListener("click",e=>{const t=e.target.closest(".t");if(!t||done)return;
   if(locked.has(+t.dataset.i)){toast("This tile was placed by a hint.");return}
+  if(tut&&+t.dataset.i!==TUT[tut.s].i){toast("Tap the glowing tile");sfx.bad();return}
   taps++;$("taps").textContent=taps;sfx.tick();turn(+t.dataset.i)});
 function useHint(){
   const cur=current();
@@ -479,7 +495,7 @@ $("hint").addEventListener("click",()=>{
   if(hintsUsed<FREE_HINTS){useHint();return}
   ask("Need another hint?",`You've used your ${FREE_HINTS} free hints for this level. Get one more for ${HINT_COST} coins?`,`Get hint for ${HINT_COST} coins`,()=>{if(save.coins<HINT_COST){toast("Not enough coins. Watch an ad in the Shop for free coins.");sfx.bad();return}if(spend(HINT_COST))useHint()});
 });
-$("reset").addEventListener("click",()=>build(L,true));
+$("reset").addEventListener("click",()=>tut?startTut():build(L,true));
 function doSkip(){const c=skipCost(L);ask("Skip level?",`Move on to level ${L+1} for ${c} coins. You won't earn stars here.`,`Skip for ${c}`,()=>{if(spend(c)){closeM("mFail");save.cur=null;save.top=Math.max(save.top,L+1);store();build(L+1)}})}
 $("skip").addEventListener("click",doSkip);
 $("wNext").addEventListener("click",()=>{closeM("mWin");maybeAd(()=>build(L+1))});
@@ -507,7 +523,40 @@ function drawHome(){
   }else $("dailyCard").hidden=true;
 }
 $("claim").addEventListener("click",()=>{const c=drawHome.claim;if(!c)return;save.daily={last:today(),streak:c.streak};earn(c.amt);toast(`+${c.amt} coins!`);drawHome()});
-$("playBtn").addEventListener("click",()=>{show("game");build(save.cur?save.cur.L:save.top)});
+$("playBtn").addEventListener("click",()=>{show("game");if(!save.tut){startTut();return}build(save.cur?save.cur.L:save.top)});
+$("howBtn").addEventListener("click",()=>{show("game");startTut()});
+/* ---------- TUTORIAL ---------- */
+const TUT=[
+ {i:1,t:"Tap the glowing tile to turn it. Each tap turns it a quarter turn."},
+ {i:2,t:"Nice! Tiles light up when their vines connect. Now turn this corner so the vine keeps going."},
+ {i:3,t:"Flowers are vine ends: they join on one side only. Tap until the flower connects to the vine."}
+];
+function startTut(){
+  stopTimer();closeM("mTut");
+  tut={s:0};L=1;cols=3;rows=2;art=ARTS[0];pal=art.pals[0];
+  base=[2,10,12,2,10,9];r=[0,1,3,2,0,0];turns=r.slice();
+  taps=0;hintsUsed=0;done=false;extraUsed=0;locked=new Set();minT=4;
+  $("timeBox").hidden=true;$("hint").hidden=true;$("skip").hidden=true;$("tutBox").hidden=false;
+  render();tutShow();
+}
+function tutShow(){
+  const st=TUT[tut.s];
+  $("tutStep").textContent=`STEP ${tut.s+1} OF ${TUT.length}`;$("tutTxt").textContent=st.t;
+  $("board").querySelectorAll(".t").forEach((el,i)=>el.classList.toggle("tutT",i===st.i));
+}
+function tutNext(){
+  const i=TUT[tut.s].i;
+  if(rotN(base[i],r[i])===base[i]&&tut.s<TUT.length-1){tut.s++;sfx.coin();tutShow()}
+}
+function tutDone(){
+  done=true;$("board").querySelectorAll(".t").forEach(el=>el.classList.remove("tutT"));
+  $("frame").classList.add("win");sfx.win();
+  $("tutStep").textContent="DONE";$("tutTxt").textContent="Every vine is connected, so the panel lights up!";
+  const first=!save.tut;save.tut=true;if(first)save.coins+=25;store();hud();
+  $("mTut").querySelector(".earn").hidden=!first;
+  setTimeout(()=>openM("mTut"),900);
+}
+$("tuGo").addEventListener("click",()=>{closeM("mTut");build(save.cur?save.cur.L:save.top)});
 $("mWorlds").addEventListener("click",()=>show("worlds"));
 $("mShop").addEventListener("click",()=>show("shop"));
 $("mSet").addEventListener("click",()=>show("settings"));

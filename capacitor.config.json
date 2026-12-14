@@ -3,6 +3,7 @@
   "appName": "Naqsh",
   "webDir": "www",
   "android": {
-    "backgroundColor": "#3B2C85"
+    "backgroundColor": "#3B2C85",
+    "adjustMarginsForEdgeToEdge": "force"
   }
 }
