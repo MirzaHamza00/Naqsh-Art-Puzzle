@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#3B2C85">
+<title>Naqsh: Art Puzzle</title>
+<meta name="claude:search" content="Naqsh: Art Puzzle is a tile-rotating puzzle game with Pakistani and South Asian art styles: truck art, Multani blue tiles, Mughal jaali, Sindhi ajrak, mehndi and neon bazaar. Players tap tiles to turn them until every vine connects, across endless levels with timed hard levels, stars, coins, hints, a shop and daily rewards. Similar to loop and pipe connection puzzles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1f17;--ink:#fff6e3;--sun:#ffc21a;--pink:#ff3d7f;--sky:#27b3e8;--muted:#b9c7b8;--card:#ffffff14}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+background-image:radial-gradient(circle at 15% 8%,#16402e 0,transparent 45%),radial-gradient(circle at 85% 92%,#3a1530 0,transparent 45%)}
+button{font:inherit;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
+body{-webkit-user-select:none;user-select:none}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+.btn{min-height:48px;padding:0 22px;border-radius:24px;border:2px solid var(--ink);background:transparent;font-weight:700}
+.btn.hl{background:var(--sun);border-color:var(--sun);color:#1b1a17}
+.btn.pk{background:var(--pink);border-color:var(--pink);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#splash{position:fixed;inset:0;z-index:50;background:#3B2C85;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .5s;cursor:pointer}
+#splash.out{opacity:0;pointer-events:none}
+#splash svg{width:min(42vw,190px);height:auto;animation:sIn .7s cubic-bezier(.2,.9,.3,1.3) both}
+#splash .sw{font-weight:700;font-size:clamp(28px,8vw,40px);line-height:1.05;color:#fff;text-align:center;animation:sUp .6s .35s both}
+#splash .sw span{color:#FF9A6E}
+#splash .sp{font-size:15px;color:#C9C0F0;letter-spacing:.5px;animation:sUp .6s .6s both}
+@keyframes sIn{from{transform:scale(.4) rotate(-12deg);opacity:0}}
+@keyframes sUp{from{transform:translateY(14px);opacity:0}}
+#splash .gear{transform-origin:70px 80px;animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<div id="splash" role="dialog" aria-label="Imaginary Works">
+  <svg viewBox="20 4 112 114" aria-hidden="true">
+    <g class="gear" fill="#FF7A45">
+      <rect x="64" y="46" width="12" height="12" rx="2"/><rect x="64" y="46" width="12" height="12" rx="2" transform="rotate(45 70 80)"/>
+      <rect x="64" y="46" width="12" height="12" rx="2" transform="rotate(90 70 80)"/><rect x="64" y="46" width="12" height="12" rx="2" transform="rotate(135 70 80)"/>
+      <rect x="64" y="46" width="12" height="12" rx="2" transform="rotate(180 70 80)"/><rect x="64" y="46" width="12" height="12" rx="2" transform="rotate(225 70 80)"/>
+      <rect x="64" y="46" width="12" height="12" rx="2" transform="rotate(270 70 80)"/><rect x="64" y="46" width="12" height="12" rx="2" transform="rotate(315 70 80)"/>
+      <circle cx="70" cy="80" r="27"/><circle cx="70" cy="80" r="9" fill="#3B2C85"/>
+    </g>
+    <g fill="#FFFFFF"><circle cx="44" cy="58" r="20"/><circle cx="70" cy="42" r="26"/><circle cx="97" cy="56" r="21"/><rect x="44" y="56" width="54" height="22"/><circle cx="44" cy="68" r="10"/><circle cx="97" cy="68" r="10"/></g>
+    <path d="M118 8C119 15 121 17 128 18C121 19 119 21 118 28C117 21 115 19 108 18C115 17 117 15 118 8Z" fill="#FFC93C"/>
+  </svg>
+  <div class="sw">Imaginary <span>Works</span></div>
+  <div class="sp">presents</div>
+</div>
+
+<style>
+.bar{max-width:680px;margin:0 auto;padding:12px 16px 0;display:flex;align-items:center;gap:8px}
+.bar .home{border:0;background:var(--card);border-radius:12px;min-height:44px;padding:0 14px;font-weight:700}
+.bar .sp{flex:1}
+.pill{background:var(--card);border-radius:22px;padding:6px 14px;font-weight:800;display:flex;align-items:center;gap:6px;border:0;min-height:44px}
+.coin{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#ffc21a 55%,#c47f00);display:inline-block;flex:none}
+</style>
+<div class="bar">
+  <button class="home" id="homeBtn" hidden>‹ Home</button>
+  <span class="sp"></span>
+  <button class="pill" id="coinPill" aria-label="Coins, open shop"><i class="coin"></i><span id="coins">0</span></button>
+</div>
+
+<!-- HOME -->
+<style>
+#home{max-width:680px;margin:0 auto;padding:8px 16px 40px}
+.hero{border-radius:24px;padding:16px;background:repeating-conic-gradient(from 45deg,var(--sun) 0 25%,var(--pink) 0 50%) 0 0/30px 30px;position:relative;margin-top:8px}
+.hero::before{content:"";position:absolute;inset:8px;border-radius:18px;background:#0e5c3a}
+.hero>*{position:relative}
+.hero h1{margin:6px 0 0;text-align:center;font-size:clamp(44px,11vw,72px);line-height:1;font-weight:800;color:var(--sun);text-shadow:4px 4px 0 var(--pink)}
+.hero p{text-align:center;margin:4px 0 0;color:#e6f2e6}
+.hero .sub2{margin:2px 0 0;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#fff;font-size:15px}
+#heroArt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-width:300px;margin:14px auto 6px}
+#heroArt svg{width:100%;display:block;border-radius:6px}
+.play{display:block;width:100%;margin:16px 0 0;min-height:64px;border:0;border-radius:32px;background:var(--sun);color:#1b1a17;font-weight:800;font-size:22px;line-height:1.1;box-shadow:0 6px 0 #c47f00}
+.play small{display:block;font-size:14px;font-weight:600}
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.menu button{min-height:76px;border:0;border-radius:18px;background:var(--card);font-weight:800;font-size:16px;line-height:1.2}
+.menu button span{display:block;font-size:26px}
+#dailyCard{margin-top:14px;border-radius:18px;padding:14px 16px;background:linear-gradient(90deg,#7a1340,#c2185b);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#dailyCard div{flex:1}
+#dailyCard b{font-size:18px}
+</style>
+<section id="home">
+  <div class="hero">
+    <div id="heroArt" aria-hidden="true"></div>
+    <h1>Naqsh</h1>
+    <p class="sub2">Art Puzzle</p>
+    <p>Turn the tiles. Join the vines. Light up the art.</p>
+  </div>
+  <button class="play" id="playBtn">Play<small id="playSub"></small></button>
+  <div id="dailyCard" hidden><div><b>Daily reward</b><br><span id="dailyTxt"></span></div><button class="btn hl" id="claim">Claim</button></div>
+  <div class="menu">
+    <button id="mWorlds"><span>🗺️</span>Worlds</button>
+    <button id="mShop"><span>🛒</span>Shop</button>
+    <button id="mSet"><span>⚙️</span>Settings</button>
+  </div>
+</section>
+
+<!-- WORLDS -->
+<style>
+#worlds{max-width:680px;margin:0 auto;padding:8px 16px 40px}
+#worlds h2,#shop h2,#settings h2{font-size:34px;line-height:1.05;margin:8px 0 14px}
+.wl{display:grid;gap:12px}
+.wc{display:flex;gap:14px;align-items:center;border:0;border-radius:20px;padding:12px;text-align:left;background:var(--card);width:100%}
+.wc .art{width:84px;flex:none;display:grid;grid-template-columns:repeat(2,1fr);gap:2px;border-radius:12px;overflow:hidden}
+.wc .art svg{display:block;width:100%}
+.wc b{font-size:20px;display:block;line-height:1.15}
+.wc span{color:var(--muted);font-size:14px}
+.wc .prog{height:8px;border-radius:4px;background:#ffffff22;margin-top:6px;overflow:hidden}
+.wc .prog i{display:block;height:100%;background:var(--sun)}
+.wc:disabled{opacity:.45;cursor:default}
+</style>
+<section id="worlds" hidden>
+  <h2>Worlds</h2>
+  <div class="wl" id="wl"></div>
+</section>
+
+<!-- GAME -->
+<style>
+#game{max-width:680px;margin:0 auto;padding:6px 16px 30px}
+.ghead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ghead h2{margin:0;font-size:24px;line-height:1.1;flex:1}
+.ghead h2 small{display:block;font-size:14px;color:var(--muted);font-weight:600}
+.stats{display:flex;gap:8px}
+.stat{background:var(--card);border-radius:12px;padding:4px 12px;text-align:center;line-height:1.15;min-width:64px}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:12px;color:var(--muted)}
+.stat.warn b{color:#ff6b6b}
+.hardTag{display:inline-block;background:#c2185b;color:#fff;font-size:13px;padding:0 10px;border-radius:10px;margin-left:6px;vertical-align:middle}
+.frame{border-radius:22px;padding:14px;position:relative;background:repeating-conic-gradient(from 45deg,var(--f1) 0 25%,var(--f2) 0 50%) 0 0/28px 28px}
+.frame::before{content:"";position:absolute;inset:7px;border-radius:17px;background:var(--f3);z-index:0}
+.inner{position:relative;z-index:1;border-radius:12px;padding:8px;background:var(--in);transition:background .6s}
+.frame.win .inner{background:var(--inWin)}
+#board{display:grid;gap:3px;touch-action:manipulation}
+.t{aspect-ratio:1;border:0;padding:0;border-radius:7px;overflow:hidden;filter:saturate(.25) brightness(.7);transition:filter .25s}
+.t.ok{filter:none}
+.t.hinted{box-shadow:inset 0 0 0 4px #ffe066;filter:none}
+.t svg{width:100%;height:100%;display:block}
+.t g.r{transition:transform .18s ease-out;transform-origin:50px 50px}
+.frame.win .t{animation:glow 1.1s ease-in-out 2}
+@keyframes glow{50%{filter:brightness(1.35)}}
+.plate{position:relative;z-index:1;text-align:center;margin-top:8px;font-weight:800;letter-spacing:.5px;color:var(--plate);font-size:15px}
+.gctrl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:#1b1a17;padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+</style>
+<section id="game" hidden>
+  <div class="ghead">
+    <h2 id="gTitle"></h2>
+    <div class="stats">
+      <div class="stat"><b id="taps">0</b><span>Taps</span></div>
+      <div class="stat" id="timeBox" hidden><b id="time">0:00</b><span>Time</span></div>
+    </div>
+  </div>
+  <div class="frame" id="frame">
+    <div class="inner"><div id="board" role="grid" aria-label="Puzzle board"></div></div>
+    <div class="plate" id="plate"></div>
+  </div>
+  <div class="gctrl">
+    <button class="btn hl" id="hint">💡 Hint <span id="hintLeft"></span></button>
+    <button class="btn" id="reset">Restart</button>
+    <button class="btn" id="skip">Skip <i class="coin"></i> <span id="skipCost"></span></button>
+  </div>
+</section>
+
+<!-- SHOP -->
+<style>
+#shop,#settings{max-width:680px;margin:0 auto;padding:8px 16px 40px}
+.items{display:grid;gap:10px}
+.item{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:12px 14px}
+.item .ic{font-size:30px;width:44px;text-align:center;flex:none}
+.item div{flex:1}
+.item b{display:block;font-size:18px;line-height:1.2}
+.item span{color:var(--muted);font-size:14px}
+.item button{min-width:96px;display:flex;gap:6px;align-items:center;justify-content:center}
+.note{color:var(--muted);font-size:13px;margin-top:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border-radius:18px;padding:12px 16px;margin-bottom:10px}
+</style>
+<section id="shop" hidden>
+  <h2>Shop</h2>
+  <div class="items" id="items"></div>
+  <p class="note">Ads in this prototype are placeholders that show where real ads would play.</p>
+</section>
+<section id="settings" hidden>
+  <h2>Settings</h2>
+  <div class="row"><span>Sound effects</span><button class="btn" id="sndBtn"></button></div>
+  <div class="row"><span>Reset all progress</span><button class="btn" id="resetAll">Reset</button></div>
+</section>
+
+<!-- MODALS -->
+<style>
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#000b;z-index:10;padding:16px}
+.modal.on{display:flex}
+.card{background:var(--ink);color:#1b1a17;border-radius:22px;padding:24px 20px;text-align:center;max-width:360px;width:100%;border:6px solid var(--pink);animation:pop .3s;max-height:92vh;overflow:auto}
+@keyframes pop{from{transform:scale(.88);opacity:0}}
+.card h3{margin:0;font-size:32px;line-height:1.05}
+.card p{margin:6px 0 14px}
+.stars{font-size:46px;letter-spacing:6px;color:#d8cfbd;line-height:1.2}
+.stars .on{color:#ffb300;text-shadow:0 2px 0 #c47f00}
+.earn{display:inline-flex;align-items:center;gap:8px;background:#1b1a1712;border-radius:20px;padding:4px 16px;font-weight:800;font-size:20px;margin-bottom:14px}
+.cbtns{display:grid;gap:8px}
+.cbtns button{min-height:50px;border-radius:25px;border:2px solid #1b1a17;background:transparent;font-weight:800;font-size:17px;color:#1b1a17;display:flex;align-items:center;justify-content:center;gap:6px}
+.cbtns .main{background:#0e5c3a;border-color:#0e5c3a;color:var(--ink)}
+.cbtns .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0}
+.lg button{min-height:54px;border-radius:12px;border:0;background:#1b1a1714;font-weight:800;line-height:1.05;color:#1b1a17}
+.lg button small{display:block;font-size:11px;color:#c47f00}
+.lg button.hard{background:#c2185b22}
+.lg button:disabled{opacity:.3;cursor:default}
+.adbox{background:repeating-linear-gradient(45deg,#e8dfcc 0 14px,#f3ecdd 14px 28px);border-radius:14px;padding:30px 10px;font-weight:800;margin:10px 0}
+</style>
+<div class="modal" id="mWin" role="dialog" aria-modal="true" aria-labelledby="wT"><div class="card">
+  <h3 id="wT">Shabash!</h3><div class="stars" id="wStars"></div><p id="wMsg"></p>
+  <div class="earn" id="wEarn"></div>
+  <div class="cbtns"><button class="main" id="wNext">Next level</button>
+  <div class="two"><button id="wReplay">↻ Replay</button><button id="wHome">⌂ Home</button></div>
+  <button id="wDouble">▶ Watch ad: double coins</button></div>
+</div></div>
+<div class="modal" id="mFail" role="dialog" aria-modal="true" aria-labelledby="fT"><div class="card">
+  <h3 id="fT">Time's up!</h3><p>So close. The panel needed a few more turns.</p>
+  <div class="cbtns"><button class="main" id="fMore">+30 seconds <i class="coin"></i> 40</button>
+  <button id="fRetry">↻ Try again</button>
+  <div class="two"><button id="fSkip">Skip level</button><button id="fHome">⌂ Home</button></div></div>
+</div></div>
+<div class="modal" id="mPick" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="card">
+  <h3 id="pT"></h3><p id="pSub"></p><div class="lg" id="lg"></div>
+  <div class="cbtns"><button id="pClose">Close</button></div>
+</div></div>
+<div class="modal" id="mAd" role="dialog" aria-modal="true" aria-label="Advert"><div class="card">
+  <h3>Advert</h3><div class="adbox">Ad placeholder<br>A real ad plays here</div>
+  <div class="cbtns"><button id="adClose" disabled>Wait <span id="adSec"></span></button></div>
+</div></div>
+<div class="modal" id="mAsk" role="dialog" aria-modal="true" aria-labelledby="aT"><div class="card">
+  <h3 id="aT"></h3><p id="aMsg"></p>
+  <div class="cbtns"><button class="main" id="aYes"></button><button id="aNo">Cancel</button></div>
+</div></div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const N=1,E=2,S=4,W=8,DIRS=[[N,0,-1,S],[E,1,0,W],[S,0,1,N],[W,-1,0,E]];
+const rot=m=>((m<<1)|(m>>3))&15;
+const rotN=(m,k)=>{for(let i=0;i<((k%4)+4)%4;i++)m=rot(m);return m};
+const $=id=>document.getElementById(id);
+const PER=30,MAXL=99999;
+const ARM={1:"M50 50V-2",2:"M50 50H102",4:"M50 50V102",8:"M50 50H-2"};
+const star=(n,r1,r2,cx=50,cy=50)=>Array.from({length:n*2},(_,i)=>{const a=Math.PI*i/n-Math.PI/2,r=i%2?r2:r1;return (cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1)}).join(" ");
+const petals=(n,cy,rx,ry,fill,st,sw)=>Array.from({length:n},(_,i)=>`<ellipse cx="50" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${st}" stroke-width="${sw}" transform="rotate(${i*360/n} 50 50)"/>`).join("");
+
+/* ---------- ART STYLES ---------- */
+const ARTS=[
+{name:"Phool Patti",sub:"Truck art",factor:1.0,plate:"HORN OK PLEASE",frame:["#ffc21a","#ff3d7f","#27b3e8"],in:"#062a1c",inWin:"#0e5c3a",plateInk:"#062a1c",
+ pals:[{p:"#13462f",a:"#c2185b",b:"#ffc21a",c:"#fff6e3",d:"#ff3d7f"},{p:"#7a1340",a:"#0b3d63",b:"#27b3e8",c:"#fff6e3",d:"#ffc21a"},{p:"#0b3d63",a:"#7a1340",b:"#ff8a1a",c:"#fff6e3",d:"#5ee08f"},{p:"#4a1d6b",a:"#0e5c3a",b:"#5ee08f",c:"#ffc21a",d:"#ff3d7f"}],
+ arm:c=>[[24,c.a],[15,c.b],[3,c.c,"4 7"]],
+ end:c=>petals(6,31,9,15,c.d,c.a,2.5)+`<circle cx="50" cy="50" r="9" fill="${c.b}" stroke="${c.a}" stroke-width="2.5"/>`,
+ hub:c=>`<circle cx="50" cy="50" r="15" fill="${c.d}" stroke="${c.a}" stroke-width="3"/><circle cx="50" cy="50" r="6" fill="${c.c}"/>`,
+ corner:c=>`<path d="M0 0h14L0 14zM100 0h-14L100 14zM0 100h14L0 86zM100 100h-14L100 86z" fill="${c.b}" opacity=".35"/>`},
+{name:"Kashi Kari",sub:"Multani blue tiles",factor:1.05,plate:"MULTAN BLUE",frame:["#1d4fa3","#f4f8ff","#3fb6c9"],in:"#0d2a52",inWin:"#1d4fa3",plateInk:"#0d2a52",
+ pals:[{p:"#f4f8ff",a:"#1d4fa3",b:"#3fb6c9",c:"#ffffff",d:"#1d4fa3"},{p:"#fbf3e2",a:"#173f86",b:"#2aa7b8",c:"#ffffff",d:"#2aa7b8"},{p:"#123a78",a:"#e9f3ff",b:"#56c8da",c:"#123a78",d:"#e9f3ff"}],
+ arm:c=>[[14,c.a],[5,c.b]],
+ end:c=>petals(8,34,5.5,12,c.d,"none",0)+`<circle cx="50" cy="50" r="8" fill="${c.b}" stroke="${c.a}" stroke-width="2"/><circle cx="50" cy="50" r="3" fill="${c.c}"/>`,
+ hub:c=>`<circle cx="50" cy="50" r="11" fill="${c.b}" stroke="${c.a}" stroke-width="3"/><circle cx="50" cy="50" r="4" fill="${c.c}"/>`,
+ corner:c=>`<path d="M0 0q12 2 14 14q-12-2-14-14zM100 0q-12 2-14 14q12-2 14-14zM0 100q12-2 14-14q-12 2-14 14zM100 100q-12-2-14-14q12 2 14 14z" fill="${c.a}" opacity=".45"/>`},
+{name:"Shahi Jaali",sub:"Mughal lattice",factor:1.25,plate:"SHAHI JAALI",frame:["#c8743a","#f3ead8","#7a3d14"],in:"#3d1f0b",inWin:"#7a3d14",plateInk:"#f3ead8",
+ pals:[{p:"#c8743a",a:"#6b3410",b:"#f3ead8",c:"#c8743a",d:"#f3ead8"},{p:"#efe4cf",a:"#8a5a2b",b:"#b8862f",c:"#efe4cf",d:"#8a5a2b"},{p:"#5c2a10",a:"#2b1206",b:"#e8c98a",c:"#5c2a10",d:"#e8c98a"}],
+ arm:c=>[[15,c.a],[9,c.b],[2,c.c]],
+ end:c=>`<polygon points="${star(8,23,11)}" fill="${c.d}" stroke="${c.a}" stroke-width="3"/><circle cx="50" cy="50" r="5" fill="${c.a}"/>`,
+ hub:c=>`<polygon points="${star(8,14,10)}" fill="${c.b}" stroke="${c.a}" stroke-width="3"/>`,
+ corner:c=>`<rect x="5" y="5" width="90" height="90" fill="none" stroke="${c.a}" stroke-width="1.5" opacity=".5"/>`},
+{name:"Ajrak",sub:"Sindhi block print",factor:1.1,plate:"SINDHI AJRAK",frame:["#9b1b1f","#1f2a6b","#111"],in:"#1a0a0b",inWin:"#5a0f12",plateInk:"#f3e6d6",
+ pals:[{p:"#9b1b1f",a:"#111111",b:"#1f2a6b",c:"#f3e6d6",d:"#1f2a6b"},{p:"#1f2a6b",a:"#111111",b:"#9b1b1f",c:"#f3e6d6",d:"#9b1b1f"},{p:"#2b2b2b",a:"#9b1b1f",b:"#f3e6d6",c:"#1f2a6b",d:"#9b1b1f"}],
+ arm:c=>[[22,c.a],[14,c.b],[3,c.c,"2 5"]],
+ end:c=>`<rect x="33" y="33" width="34" height="34" fill="${c.d}" stroke="${c.a}" stroke-width="4" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="8" fill="${c.c}"/><circle cx="50" cy="50" r="3" fill="${c.a}"/>`,
+ hub:c=>`<rect x="39" y="39" width="22" height="22" fill="${c.c}" stroke="${c.a}" stroke-width="4" transform="rotate(45 50 50)"/>`,
+ corner:c=>`<rect x="4" y="4" width="92" height="92" fill="none" stroke="${c.c}" stroke-width="2" stroke-dasharray="2 5" opacity=".7"/>`},
+{name:"Mehndi",sub:"Henna patterns",factor:1.35,plate:"MEHNDI RAAT",frame:["#7a3b12","#f3dfc1","#b5651d"],in:"#4a220a",inWin:"#7a3b12",plateInk:"#f3dfc1",
+ pals:[{p:"#f3dfc1",a:"#7a3b12",b:"#f3dfc1",c:"#7a3b12",d:"#7a3b12"},{p:"#f6e7d2",a:"#5a2a0c",b:"#f6e7d2",c:"#5a2a0c",d:"#a0521d"},{p:"#e9cfa8",a:"#6b2f0f",b:"#e9cfa8",c:"#6b2f0f",d:"#6b2f0f"}],
+ arm:c=>[[11,c.a],[5,c.b]],
+ end:c=>`<circle cx="50" cy="50" r="13" fill="none" stroke="${c.a}" stroke-width="3"/>`+Array.from({length:8},(_,i)=>`<circle cx="50" cy="28" r="2.6" fill="${c.d}" transform="rotate(${i*45} 50 50)"/>`).join("")+petals(4,40,3,6,c.d,"none",0)+`<circle cx="50" cy="50" r="3.5" fill="${c.a}"/>`,
+ hub:c=>`<circle cx="50" cy="50" r="9" fill="${c.b}" stroke="${c.a}" stroke-width="3"/><circle cx="50" cy="50" r="3" fill="${c.a}"/>`,
+ corner:c=>`<path d="M2 18q8-2 16-16M82 2q8 8 16 16M2 82q8 8 16 16M98 82q-8 8-16 16" fill="none" stroke="${c.a}" stroke-width="1.5" opacity=".5"/>`},
+{name:"Neon Bazaar",sub:"City lights at night",factor:0.95,plate:"BAZAAR NIGHTS",frame:["#ff2bd6","#1a1440","#2bf3ff"],in:"#07051a",inWin:"#1a1440",plateInk:"#07051a",
+ pals:[{p:"#0d0a1f",a:"#ff2bd6",b:"#ffffff",c:"#2bf3ff",d:"#2bf3ff"},{p:"#0a1420",a:"#2bf3ff",b:"#ffffff",c:"#ffe14a",d:"#ffe14a"},{p:"#140a1a",a:"#ffe14a",b:"#ffffff",c:"#ff2bd6",d:"#ff2bd6"}],
+ arm:c=>[[18,c.a+"40"],[10,c.a+"aa"],[4,c.b]],
+ end:c=>`<circle cx="50" cy="50" r="22" fill="${c.d}" opacity=".22"/><circle cx="50" cy="50" r="13" fill="${c.d}" opacity=".5"/><circle cx="50" cy="50" r="7" fill="${c.b}"/>`,
+ hub:c=>`<circle cx="50" cy="50" r="11" fill="none" stroke="${c.a}" stroke-width="4"/><circle cx="50" cy="50" r="4" fill="${c.b}"/>`,
+ corner:()=>``}
+];
+const NW=ARTS.length;
+
+function tileSVG(m,art,c,cls){
+  const arms=[1,2,4,8].filter(b=>m&b);
+  const lines=art.arm(c).map(([w,col,dash])=>arms.map(b=>`<path d="${ARM[b]}" stroke="${col}" stroke-width="${w}"${dash?` stroke-dasharray="${dash}"`:""}/>`).join("")).join("");
+  const mid=arms.length===1?art.end(c):art.hub(c);
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${c.p}"/>${art.corner(c)}<g class="${cls||""}" fill="none">${lines}${mid}</g></svg>`;
+}
+
+/* ---------- SAVE ---------- */
+const DEF={top:1,stars:{},coins:100,hints:3,adFree:0,sound:true,daily:{last:"",streak:0},since:0};
+let save=JSON.parse(JSON.stringify(DEF));
+try{const s=JSON.parse(localStorage.getItem("phoolpatti2"));if(s)save=Object.assign(save,s)}catch(_){}
+const store=()=>{try{localStorage.setItem("phoolpatti2",JSON.stringify(save))}catch(_){}};
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+const adFree=()=>save.adFree>Date.now();
+
+/* ---------- SOUND ---------- */
+let ac=null;
+function beep(f,d,type="sine",vol=.08,delay=0){
+  if(!save.sound)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;
+    o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(_){}
+}
+const sfx={tick:()=>beep(620,.05,"triangle",.05),win:()=>[523,659,784,1046].forEach((f,i)=>beep(f,.25,"triangle",.09,i*.1)),
+ coin:()=>{beep(988,.08,"square",.04);beep(1319,.15,"square",.04,.08)},fail:()=>{beep(300,.3,"sawtooth",.05);beep(200,.4,"sawtooth",.05,.25)},bad:()=>beep(180,.15,"square",.04)};
+
+/* ---------- UI HELPERS ---------- */
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),1800)};
+function hud(){$("coins").textContent=save.coins}
+function show(v){
+  ["home","worlds","game","shop","settings"].forEach(id=>$(id).hidden=id!==v);
+  $("homeBtn").hidden=v==="home";
+  if(v!=="game")stopTimer();
+  window.scrollTo(0,0);hud();
+  if(v==="home")drawHome();if(v==="worlds")drawWorlds();if(v==="shop")drawShop();if(v==="settings")drawSet();
+}
+const openM=id=>$(id).classList.add("on"),closeM=id=>$(id).classList.remove("on");
+function ask(title,msg,yes,fn){$("aT").textContent=title;$("aMsg").textContent=msg;$("aYes").textContent=yes;ask.fn=fn;openM("mAsk")}
+$("aYes").addEventListener("click",()=>{closeM("mAsk");ask.fn&&ask.fn()});
+$("aNo").addEventListener("click",()=>closeM("mAsk"));
+function spend(n){if(save.coins<n){toast("Not enough coins. Earn more by solving levels.");sfx.bad();return false}save.coins-=n;store();hud();return true}
+function earn(n){save.coins+=n;store();hud();sfx.coin()}
+function showAd(after){
+  let s=5;$("adSec").textContent=s;$("adClose").disabled=true;$("adClose").firstChild.textContent="Wait ";openM("mAd");
+  const iv=setInterval(()=>{s--;$("adSec").textContent=s;if(s<=0){clearInterval(iv);$("adClose").disabled=false;$("adClose").firstChild.textContent="Close";$("adSec").textContent=""}},1000);
+  showAd.after=after;
+}
+$("adClose").addEventListener("click",()=>{closeM("mAd");const f=showAd.after;showAd.after=null;f&&f()});
+
+/* ---------- LEVEL MATH ---------- */
+const worldOf=l=>Math.floor((l-1)/PER);
+const artOf=l=>ARTS[worldOf(l)%NW];
+const lw=l=>(l-1)%PER+1;
+const isHard=l=>lw(l)%5===0;
+const season=w=>Math.floor(w/NW)+1;
+function dims(l){
+  const w=worldOf(l),k=lw(l);
+  let c=Math.min(3+Math.floor((k-1)/6)+Math.min(w,3),9),r=Math.min(c+(k%2===0?1:0),11);
+  if(isHard(l)){c=Math.min(c+1,9);r=Math.min(r+1,11)}
+  const loop=(w===0&&k<6)?0:Math.min(.05+.025*w,.22)+(isHard(l)?.06:0);
+  return[c,r,loop];
+}
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const timeFor=(n,minT,art)=>Math.round(((n*1.1+minT*0.9)*art.factor)/5)*5+15;
+const skipCost=l=>isHard(l)?120:80;
+
+/* ---------- GAME STATE ---------- */
+const FREE_HINTS=2,HINT_COST=30;
+let L=1,cols,rows,base,r,turns,taps,minT,hintsUsed,done,art,pal,timeLeft=0,timeTotal=0,tid=null,extraUsed=0,locked=new Set();
+
+function build(l,fresh){
+  L=l;const [c,rw,loop]=dims(l);cols=c;rows=rw;art=artOf(l);pal=art.pals[(lw(l)-1)%art.pals.length];
+  const rand=rng(l*7919+13),n=cols*rows;
+  base=new Array(n).fill(0);
+  const seen=new Array(n).fill(false),st=[Math.floor(rand()*n)];seen[st[0]]=true;
+  while(st.length){
+    const cur=st[st.length-1],x=cur%cols,y=Math.floor(cur/cols);
+    const opts=DIRS.filter(([,dx,dy])=>{const nx=x+dx,ny=y+dy;return nx>=0&&ny>=0&&nx<cols&&ny<rows&&!seen[ny*cols+nx]});
+    if(!opts.length){st.pop();continue}
+    const [b,dx,dy,o]=opts[Math.floor(rand()*opts.length)],nb=(y+dy)*cols+x+dx;
+    base[cur]|=b;base[nb]|=o;seen[nb]=true;st.push(nb);
+  }
+  if(loop)for(let i=0;i<n;i++){const x=i%cols,y=Math.floor(i/cols);
+    if(x<cols-1&&rand()<loop){base[i]|=E;base[i+1]|=W}
+    if(y<rows-1&&rand()<loop*.7){base[i]|=S;base[i+cols]|=N}}
+  r=base.map(()=>Math.floor(rand()*4));
+  if(r.every((k,i)=>rotN(base[i],k)===base[i]))r[0]=(r[0]+1)%4;
+  turns=r.slice();taps=0;hintsUsed=0;done=false;extraUsed=0;locked=new Set();
+  minT=r.reduce((s,k,i)=>{for(let t=0;t<4;t++)if(rotN(base[i],k+t)===base[i])return s+t;return s},0);
+  timeTotal=timeLeft=isHard(L)?timeFor(n,minT,art):0;
+  const cur=save.cur;
+  if(fresh)save.cur=null;
+  else if(cur&&cur.L===l&&cur.r&&cur.r.length===n){
+    r=cur.r.slice();turns=cur.turns.slice();taps=cur.taps;hintsUsed=cur.hints;extraUsed=cur.extra||0;locked=new Set(cur.locked||[]);
+    if(isHard(L)&&cur.time>0)timeLeft=cur.time;
+    toast("Welcome back! Your progress was kept.");
+  }
+  render();
+  $("taps").textContent=taps;
+  stopTimer();
+  if(isHard(L)){$("timeBox").hidden=false;showTime();tid=setInterval(tick,1000)}
+  else $("timeBox").hidden=true;
+  keep();
+}
+function keep(){if(done)return;save.cur={L,r,turns,taps,hints:hintsUsed,extra:extraUsed,locked:[...locked],time:timeLeft};store()}
+function stopTimer(){clearInterval(tid);tid=null}
+function showTime(){const m=Math.floor(timeLeft/60),s=timeLeft%60;$("time").textContent=m+":"+String(s).padStart(2,"0");$("timeBox").classList.toggle("warn",timeLeft<=10)}
+function tick(){if(done)return stopTimer();timeLeft--;showTime();if(timeLeft%5===0)keep();if(timeLeft<=5&&timeLeft>0)beep(880,.06,"square",.04);if(timeLeft<=0){stopTimer();done=true;save.cur=null;store();sfx.fail();openM("mFail")}}
+
+function render(){
+  const f=$("frame");
+  f.style.setProperty("--f1",art.frame[0]);f.style.setProperty("--f2",art.frame[1]);f.style.setProperty("--f3",art.frame[2]);
+  f.style.setProperty("--in",art.in);f.style.setProperty("--inWin",art.inWin);f.style.setProperty("--plate",art.plateInk);
+  f.classList.remove("win");
+  $("plate").textContent=art.plate;
+  const w=worldOf(L);
+  $("gTitle").innerHTML=`Level ${L}${isHard(L)?'<span class="hardTag">⏱ Hard</span>':""}<small>${art.name}${season(w)>1?" · Season "+season(w):""} · ${lw(L)}/${PER}</small>`;
+  $("taps").textContent=0;
+  const b=$("board");b.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
+  b.innerHTML=base.map((m,i)=>`<button class="t" data-i="${i}" aria-label="Tile ${i+1}, tap to turn">${tileSVG(m,art,pal,"r")}</button>`).join("");
+  b.querySelectorAll(".t").forEach((el,i)=>{el.querySelector("g.r").style.transform=`rotate(${turns[i]*90}deg)`;el.classList.toggle("hinted",locked.has(i))});
+  hintLabel();$("skipCost").textContent=skipCost(L);
+  light();
+}
+function okAt(i,cur){
+  const x=i%cols,y=Math.floor(i/cols),m=cur[i];
+  return DIRS.every(([b,dx,dy,o])=>{const nx=x+dx,ny=y+dy,inside=nx>=0&&ny>=0&&nx<cols&&ny<rows;const nm=inside?cur[ny*cols+nx]:0;return !!(m&b)===!!(inside&&(nm&o))});
+}
+function hintLabel(){const f=FREE_HINTS-hintsUsed;$("hintLeft").innerHTML=f>0?`(${f} free)`:`<i class="coin"></i> ${HINT_COST}`}
+const current=()=>base.map((m,i)=>rotN(m,r[i]));
+function light(){const cur=current();let all=true;$("board").querySelectorAll(".t").forEach((el,i)=>{const ok=okAt(i,cur);el.classList.toggle("ok",ok);if(!ok)all=false});return all}
+function turn(i,by=1){
+  if(done)return;
+  r[i]=(r[i]+by)%4;turns[i]+=by;
+  $("board").children[i].querySelector("g.r").style.transform=`rotate(${turns[i]*90}deg)`;
+  if(light())win();else keep();
+}
+let lastEarn=0;
+function win(){
+  done=true;stopTimer();save.cur=null;$("frame").classList.add("win");sfx.win();
+  let st=taps<=minT?3:taps<=Math.ceil(minT*1.5)+2?2:1;
+  if(hintsUsed)st=Math.min(st,hintsUsed>1?1:2);
+  if(extraUsed)st=Math.min(st,2);
+  const first=!save.stars[L];
+  lastEarn=first?10+5*st+(isHard(L)?30:0):2*st;
+  save.stars[L]=Math.max(save.stars[L]||0,st);
+  save.top=Math.max(save.top,Math.min(L+1,MAXL));
+  save.coins+=lastEarn;save.since++;store();
+  setTimeout(()=>{
+    $("wT").textContent=["","Done!","Shabash!","Kamaal!"][st];
+    $("wStars").innerHTML=[1,2,3].map(k=>`<span class="${k<=st?"on":""}">★</span>`).join("");
+    $("wMsg").textContent=`${taps} taps · best possible ${minT}${hintsUsed?` · ${hintsUsed} hint${hintsUsed>1?"s":""}`:""}${isHard(L)?` · ${timeLeft}s to spare`:""}`;
+    $("wEarn").innerHTML=`<i class="coin"></i> +${lastEarn}${first?"":" (replay)"}`;
+    $("wDouble").hidden=false;$("wNext").textContent=isHard(L+1)?"Next: ⏱ Hard level":"Next level";
+    hud();sfx.coin();openM("mWin");
+  },850);
+}
+function maybeAd(then){if(!adFree()&&save.since>=3){save.since=0;store();showAd(then)}else then()}
+
+/* ---------- GAME EVENTS ---------- */
+$("board").addEventListener("click",e=>{const t=e.target.closest(".t");if(!t||done)return;
+  if(locked.has(+t.dataset.i)){toast("This tile was placed by a hint.");return}
+  taps++;$("taps").textContent=taps;sfx.tick();turn(+t.dataset.i)});
+function useHint(){
+  const cur=current();
+  const wrong=base.map((_,i)=>i).filter(i=>rotN(base[i],r[i])!==base[i]&&!locked.has(i));
+  if(!wrong.length)return false;
+  // prefer a wrong tile next to tiles that are already right, so the hint visibly joins up
+  const score=i=>{const x=i%cols,y=Math.floor(i/cols);return DIRS.reduce((s,[,dx,dy])=>{const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=cols||ny>=rows)return s;const j=ny*cols+nx;return s+(rotN(base[j],r[j])===base[j]?1:0)},0)};
+  wrong.sort((p,q)=>score(q)-score(p));
+  const i=wrong[0];let t=0;while(rotN(base[i],r[i]+t)!==base[i])t++;
+  hintsUsed++;locked.add(i);
+  const el=$("board").children[i];el.classList.add("hinted");
+  el.scrollIntoView({block:"nearest",behavior:"smooth"});
+  el.animate([{transform:"scale(1)"},{transform:"scale(1.12)"},{transform:"scale(1)"}],{duration:500});
+  hintLabel();beep(1046,.12,"triangle",.07);
+  turn(i,t);
+  return true;
+}
+$("hint").addEventListener("click",()=>{
+  if(done)return;
+  if(hintsUsed<FREE_HINTS){useHint();return}
+  ask("Need another hint?",`You've used your ${FREE_HINTS} free hints for this level. Get one more for ${HINT_COST} coins?`,`Get hint for ${HINT_COST} coins`,()=>{if(save.coins<HINT_COST){toast("Not enough coins. Watch an ad in the Shop for free coins.");sfx.bad();return}if(spend(HINT_COST))useHint()});
+});
+$("reset").addEventListener("click",()=>build(L,true));
+function doSkip(){const c=skipCost(L);ask("Skip level?",`Move on to level ${L+1} for ${c} coins. You won't earn stars here.`,`Skip for ${c}`,()=>{if(spend(c)){closeM("mFail");save.cur=null;save.top=Math.max(save.top,L+1);store();build(L+1)}})}
+$("skip").addEventListener("click",doSkip);
+$("wNext").addEventListener("click",()=>{closeM("mWin");maybeAd(()=>build(L+1))});
+$("wReplay").addEventListener("click",()=>{closeM("mWin");build(L,true)});
+$("wHome").addEventListener("click",()=>{closeM("mWin");show("home")});
+$("wDouble").addEventListener("click",()=>{closeM("mWin");showAd(()=>{earn(lastEarn);toast(`Doubled! +${lastEarn} more coins`);$("wDouble").hidden=true;openM("mWin")})});
+$("fMore").addEventListener("click",()=>{if(spend(40)){closeM("mFail");timeLeft=30;extraUsed++;done=false;showTime();keep();tid=setInterval(tick,1000)}});
+$("fRetry").addEventListener("click",()=>{closeM("mFail");build(L,true)});
+$("fSkip").addEventListener("click",doSkip);
+$("fHome").addEventListener("click",()=>{closeM("mFail");show("home")});
+
+/* ---------- HOME ---------- */
+function drawHome(){
+  const nl=save.cur?save.cur.L:save.top,a=artOf(nl);
+  const masks=[6,10,14,10,12, 7,15,11,15,13, 3,5,13,5,9, 6,14,11,14,12, 3,10,11,10,9];
+  const set=[0,1,2,3,4].map(k=>ARTS[k%NW]);
+  $("heroArt").innerHTML=masks.map((m,i)=>{const ar=ARTS[Math.floor(i/5)%NW];return tileSVG(m,ar,ar.pals[0])}).join("");
+  $("playBtn").firstChild.textContent=save.cur?"Continue":"Play";
+  $("playSub").textContent=`Level ${nl} · ${a.name}${isHard(nl)?" · ⏱ Hard":""}`;
+  const d=save.daily;const t=today();
+  if(d.last!==t){const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate();
+    const streak=d.last===ys?d.streak+1:1;const amt=streak%7===0?150:Math.min(25+10*(streak-1),85);
+    $("dailyTxt").textContent=`Day ${streak} streak · ${amt} coins${streak%7===0?" (7-day bonus!)":""}`;
+    $("dailyCard").hidden=false;drawHome.claim={streak,amt};
+  }else $("dailyCard").hidden=true;
+}
+$("claim").addEventListener("click",()=>{const c=drawHome.claim;if(!c)return;save.daily={last:today(),streak:c.streak};earn(c.amt);toast(`+${c.amt} coins!`);drawHome()});
+$("playBtn").addEventListener("click",()=>{show("game");build(save.cur?save.cur.L:save.top)});
+$("mWorlds").addEventListener("click",()=>show("worlds"));
+$("mShop").addEventListener("click",()=>show("shop"));
+$("mSet").addEventListener("click",()=>show("settings"));
+$("homeBtn").addEventListener("click",()=>show("home"));
+$("coinPill").addEventListener("click",()=>show("shop"));
+
+/* ---------- WORLDS ---------- */
+function drawWorlds(){
+  const cur=worldOf(save.top),count=Math.max(NW,cur+2);
+  $("wl").innerHTML=Array.from({length:count},(_,w)=>{
+    const a=ARTS[w%NW],s=season(w),from=w*PER+1,locked=from>save.top;
+    let solved=0,stars=0;for(let l=from;l<from+PER;l++){if(save.stars[l]){solved++;stars+=save.stars[l]}}
+    const art=[3,10,6,13].map((m,i)=>tileSVG(m,a,a.pals[i%a.pals.length])).join("");
+    return `<button class="wc" data-w="${w}" ${locked?"disabled":""}><div class="art">${art}</div><div style="flex:1"><b>${a.name}${s>1?" · Season "+s:""}</b><span>${locked?"🔒 Finish the previous world to unlock":`${a.sub} · ${solved}/${PER} solved · ★ ${stars}/${PER*3}`}</span><div class="prog"><i style="width:${solved/PER*100}%"></i></div></div></button>`;
+  }).join("");
+}
+$("wl").addEventListener("click",e=>{const b=e.target.closest(".wc");if(!b||b.disabled)return;openWorld(+b.dataset.w)});
+function openWorld(w){
+  const a=ARTS[w%NW],from=w*PER+1;
+  $("pT").textContent=a.name+(season(w)>1?" · S"+season(w):"");$("pSub").textContent=`${a.sub} · ⏱ marks hard timed levels`;
+  $("lg").innerHTML=Array.from({length:PER},(_,k)=>{const l=from+k,s=save.stars[l]||0;
+    return `<button data-l="${l}" class="${isHard(l)?"hard":""}" ${l>save.top?"disabled":""}>${isHard(l)?"⏱":""}${k+1}<small>${"★".repeat(s)||"&nbsp;"}</small></button>`}).join("");
+  openM("mPick");
+}
+$("lg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;closeM("mPick");show("game");build(+b.dataset.l)});
+$("pClose").addEventListener("click",()=>closeM("mPick"));
+
+/* ---------- SHOP ---------- */
+const ITEMS=[
+ {ic:"💡",n:"Hints",d:"2 free in every level, then 30 coins each from the Hint button",cost:0},
+ {ic:"⏭️",n:"Skip a level",d:"Use the Skip button in any level (80, hard 120)",cost:0},
+ {ic:"🚫",n:"No ads for 1 day",d:"",cost:200,buy:()=>{save.adFree=Math.max(Date.now(),save.adFree)+864e5}},
+ {ic:"▶",n:"Watch an ad",d:"Earn 20 free coins",cost:-20}
+];
+function drawShop(){
+  $("items").innerHTML=ITEMS.map((it,i)=>{
+    const d=i===2?(adFree()?`Ad-free until ${new Date(save.adFree).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}`:"Play without ads for 24 hours"):it.d;
+    const btn=it.cost>0?`<button class="btn hl" data-i="${i}"><i class="coin"></i>${it.cost}</button>`:it.cost<0?`<button class="btn pk" data-i="${i}">Watch</button>`:"";
+    return `<div class="item"><span class="ic">${it.ic}</span><div><b>${it.n}</b><span>${d}</span></div>${btn}</div>`}).join("");
+}
+$("items").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const it=ITEMS[+b.dataset.i];
+  if(it.cost<0){showAd(()=>{earn(20);toast("+20 coins");drawShop()});return}
+  if(spend(it.cost)){it.buy();store();hud();sfx.coin();toast("Bought: "+it.n);drawShop()}});
+
+/* ---------- SETTINGS ---------- */
+function drawSet(){$("sndBtn").textContent=save.sound?"On":"Off"}
+$("sndBtn").addEventListener("click",()=>{save.sound=!save.sound;store();drawSet();sfx.tick()});
+$("resetAll").addEventListener("click",()=>ask("Reset everything?","This clears your levels, stars and coins on this device.","Yes, reset",()=>{save=JSON.parse(JSON.stringify(DEF));store();show("home");toast("Progress reset")}));
+
+document.addEventListener("keydown",e=>{if(e.key==="Escape")["mPick","mAsk"].forEach(closeM)});
+hud();show("home");
+const sp=$("splash"),hideS=()=>{sp.classList.add("out");setTimeout(()=>sp.remove(),600)};
+sp.addEventListener("click",hideS);setTimeout(hideS,2300);
+}
+</script>
+</body>
+</html>

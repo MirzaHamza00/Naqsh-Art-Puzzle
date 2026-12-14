@@ -1,0 +1,8 @@
+{
+  "appId": "com.imaginaryworks.naqsh",
+  "appName": "Naqsh",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#3B2C85"
+  }
+}
