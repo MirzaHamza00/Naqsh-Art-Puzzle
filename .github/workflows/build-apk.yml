@@ -3,6 +3,9 @@ name: Build test APK and Play Store bundle
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '*.md'
   workflow_dispatch:
 
 permissions:
