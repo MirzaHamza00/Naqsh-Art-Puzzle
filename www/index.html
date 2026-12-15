@@ -83,7 +83,14 @@ html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] h3{line-height:1.6}
 #heroArt svg{width:100%;display:block;border-radius:6px}
 .play{display:block;width:100%;margin:16px 0 0;min-height:64px;border:0;border-radius:32px;background:var(--sun);color:#1b1a17;font-weight:800;font-size:22px;line-height:1.1;box-shadow:0 6px 0 #c47f00}
 .play small{display:block;font-size:14px;font-weight:600}
-.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.menu button{position:relative}
+.badge{position:absolute;top:8px;inset-inline-end:10px;min-width:22px;height:22px;border-radius:11px;background:var(--pink);color:#fff;font-size:13px;line-height:22px;padding:0 6px}
+#dailyPz{margin-top:14px;width:100%;border:0;border-radius:18px;padding:14px 16px;background:linear-gradient(90deg,#0b3d63,#1d4fa3);display:flex;align-items:center;gap:14px;text-align:start}
+#dailyPz .dp{font-size:30px}
+#dailyPz b{display:block;font-size:18px}
+#dailyPz span{color:#cfe2ff;font-size:14px}
+#dailyPz:disabled{opacity:.75;cursor:default}
 .menu button{min-height:76px;border:0;border-radius:18px;background:var(--card);font-weight:800;font-size:16px;line-height:1.2}
 .menu button span{display:block;font-size:26px}
 #dailyCard{margin-top:14px;border-radius:18px;padding:14px 16px;background:linear-gradient(90deg,#7a1340,#c2185b);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -99,9 +106,12 @@ html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] h3{line-height:1.6}
   </div>
   <button class="play" id="playBtn">Play<small id="playSub"></small></button>
   <div id="dailyCard" hidden><div><b data-t="daily">Daily reward</b><br><span id="dailyTxt"></span></div><button class="btn hl" id="claim" data-t="claim">Claim</button></div>
+  <button id="dailyPz"><span class="dp">📅</span><div><b data-t="dailyPz">Daily puzzle</b><span id="dailyPzTxt"></span></div></button>
   <div class="menu">
     <button id="mHow"><span>❓</span><b data-t="howTo">How to play</b></button>
     <button id="mWorlds"><span>🗺️</span><b data-t="worlds">Worlds</b></button>
+    <button id="mGal"><span>🖼️</span><b data-t="gallery">Gallery</b></button>
+    <button id="mAch"><span>🏆</span><b data-t="awards">Awards</b><i class="badge" id="achBadge" hidden></i></button>
     <button id="mShop"><span>🛒</span><b data-t="shop">Shop</b></button>
     <button id="mSet"><span>⚙️</span><b data-t="settings">Settings</b></button>
   </div>
@@ -174,6 +184,7 @@ html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] h3{line-height:1.6}
   </div>
   <div class="gctrl">
     <button class="btn hl" id="hint"><b data-t="hint">💡 Hint</b> <span id="hintLeft"></span></button>
+    <button class="btn" id="undo" data-t="undo">↶ Undo</button>
     <button class="btn" id="reset" data-t="restart">Restart</button>
     <button class="btn" id="skip"><b data-t="skip">Skip</b> <i class="coin"></i> <span id="skipCost"></span></button>
   </div>
@@ -190,8 +201,25 @@ html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] h3{line-height:1.6}
 .item span{color:var(--muted);font-size:14px}
 .item button{min-width:96px;display:flex;gap:6px;align-items:center;justify-content:center}
 .note{color:var(--muted);font-size:13px;margin-top:14px}
+.gc{border-radius:16px;overflow:hidden;background:var(--card);padding:8px}
+.gc .gb{display:grid;gap:2px;direction:ltr;border-radius:10px;overflow:hidden}
+.gc .gb svg{display:block;width:100%}
+.gc.lk .gb{filter:grayscale(1) brightness(.35)}
+.gc b{display:block;margin:8px 4px 2px;font-size:16px}
+.gc span{display:block;margin:0 4px 4px;color:var(--muted);font-size:13px}
+.prog2{height:8px;border-radius:4px;background:#ffffff22;margin-top:6px;overflow:hidden}
+.prog2 i{display:block;height:100%;background:var(--sun)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border-radius:18px;padding:12px 16px;margin-bottom:10px}
 </style>
+<section id="gallery" hidden style="max-width:680px;margin:0 auto;padding:8px 16px 40px">
+  <h2 data-t="gallery" style="font-size:34px;line-height:1.05;margin:8px 0 6px">Gallery</h2>
+  <p data-t="galleryNote" style="color:var(--muted);margin:0 0 14px"></p>
+  <div id="galGrid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"></div>
+</section>
+<section id="awards" hidden style="max-width:680px;margin:0 auto;padding:8px 16px 40px">
+  <h2 data-t="awards" style="font-size:34px;line-height:1.05;margin:8px 0 14px">Awards</h2>
+  <div class="items" id="achList"></div>
+</section>
 <section id="shop" hidden>
   <h2 data-t="shop">Shop</h2>
   <div class="items" id="items"></div>
@@ -202,6 +230,7 @@ html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] h3{line-height:1.6}
   <div class="row"><span data-t="language">Language</span><button class="btn" id="langBtn"></button></div>
   <div class="row"><span data-t="howTo">How to play</span><button class="btn" id="howBtn" data-t="showMe">Show me</button></div>
   <div class="row"><span data-t="sound">Sound effects</span><button class="btn" id="sndBtn"></button></div>
+  <div class="row"><span data-t="vib">Vibration</span><button class="btn" id="vibBtn"></button></div>
   <div class="row"><span data-t="resetAll">Reset all progress</span><button class="btn" id="resetAll" data-t="reset">Reset</button></div>
 </section>
 
@@ -313,7 +342,7 @@ en:{presents:"presents",name:"Naqsh",artPuzzle:"Art Puzzle",tagline:"Turn the ti
  hintsN:"Hints",hintsD:"2 free in every level, then 30 coins each from the Hint button",skipN:"Skip a level",skipD:"Use the Skip button in any level (80, hard 120)",
  noAdsN:"No ads for 1 day",noAdsD:"Play without ads for 24 hours",adFreeUntil:"Ad-free until {t}",watchN:"Watch an ad",watchD:"Earn 20 free coins",watch:"Watch",
  plus20:"+20 coins",bought:"Bought: {n}",resetT:"Reset everything?",resetM:"This clears your levels, stars and coins on this device.",resetY:"Yes, reset",resetDone:"Progress reset",
- langTitle:"Choose your language",langSub:"You can change this later in Settings.",playTut:"▶ Play the tutorial",tipsTitle:"Tips",tips:["Tap a tile to turn it a quarter turn.","A tile lights up when all its vines connect to its neighbours.","Flowers are vine ends: they connect on one side only. Start with them.","Tiles on the edge can never point outside the board.","Solve with fewer taps to earn 3 stars.","Stuck? Every level has 2 free hints.","Every 5th level is timed, so watch the clock."],
+ langTitle:"Choose your language",undo:"↶ Undo",adNotReady:"No video available right now. Try again in a minute.",adNoReward:"Watch the full video to get the reward.",nothingUndo:"Nothing to undo",vib:"Vibration",dailyPz:"Daily puzzle",dailySub:"A new board every day · streak {n}",dailyDone:"Solved today ✓ Come back tomorrow",gallery:"Gallery",galleryNote:"Finish all 30 levels of a world to unlock its masterpiece.",lockedArt:"🔒 Finish {w}",awards:"Awards",claimed:"✓ Claimed",achN:["First steps","Getting good","Puzzle master","Perfectionist","Beat the clock","On a roll","Week warrior","World explorer","No help needed"],achD:["Solve your first level","Solve 10 levels","Solve 50 levels","Earn 3 stars on 10 levels","Win 5 timed levels","Play the daily puzzle 3 days in a row","Play the daily puzzle 7 days in a row","Finish a whole world","Win a timed level without hints"],langSub:"You can change this later in Settings.",playTut:"▶ Play the tutorial",tipsTitle:"Tips",tips:["Tap a tile to turn it a quarter turn.","A tile lights up when all its vines connect to its neighbours.","Flowers are vine ends: they connect on one side only. Start with them.","Tiles on the edge can never point outside the board.","Solve with fewer taps to earn 3 stars.","Stuck? Every level has 2 free hints.","Every 5th level is timed, so watch the clock."],
  arts:[["Phool Patti","Truck art"],["Kashi Kari","Multani blue tiles"],["Shahi Jaali","Mughal lattice"],["Ajrak","Sindhi block print"],["Mehndi","Henna patterns"],["Neon Bazaar","City lights at night"]]},
 ur:{presents:"پیش کرتا ہے",name:"نقش",artPuzzle:"آرٹ پزل",tagline:"ٹائلیں گھمائیں، بیلیں جوڑیں، فن کو روشن کریں۔",
  play:"کھیلیں",cont:"جاری رکھیں",daily:"روزانہ انعام",claim:"وصول کریں",worlds:"دنیائیں",shop:"دکان",settings:"ترتیبات",home:"⌂ ہوم",
@@ -339,7 +368,7 @@ ur:{presents:"پیش کرتا ہے",name:"نقش",artPuzzle:"آرٹ پزل",tagl
  hintsN:"اشارے",hintsD:"ہر لیول میں 2 مفت، پھر اشارہ بٹن سے 30 سکے فی اشارہ",skipN:"لیول چھوڑنا",skipD:"کسی بھی لیول میں اسکپ بٹن (80، مشکل 120)",
  noAdsN:"ایک دن بغیر اشتہار",noAdsD:"24 گھنٹے بغیر اشتہار کھیلیں",adFreeUntil:"{t} تک اشتہار نہیں",watchN:"اشتہار دیکھیں",watchD:"20 مفت سکے کمائیں",watch:"دیکھیں",
  plus20:"+20 سکے",bought:"خرید لیا: {n}",resetT:"سب کچھ ری سیٹ کریں؟",resetM:"اس سے اس ڈیوائس پر آپ کے لیول، ستارے اور سکے ختم ہو جائیں گے۔",resetY:"ہاں، ری سیٹ کریں",resetDone:"پیش رفت ری سیٹ ہو گئی",
- langTitle:"اپنی زبان منتخب کریں",langSub:"آپ اسے بعد میں ترتیبات میں بدل سکتے ہیں۔",playTut:"▶ رہنمائی کھیلیں",tipsTitle:"مشورے",tips:["ٹائل پر ٹیپ کریں، یہ چوتھائی چکر گھومے گی۔","جب ٹائل کی تمام بیلیں ساتھ والی ٹائلوں سے جڑ جائیں تو وہ روشن ہو جاتی ہے۔","پھول بیل کا سرا ہیں: یہ صرف ایک طرف سے جڑتے ہیں۔ انہی سے شروع کریں۔","کنارے کی ٹائلیں کبھی بورڈ سے باہر کی طرف نہیں جاتیں۔","کم ٹیپس میں حل کریں اور 3 ستارے پائیں۔","پھنس گئے؟ ہر لیول میں 2 مفت اشارے ہیں۔","ہر پانچواں لیول وقت والا ہے، گھڑی پر نظر رکھیں۔"],
+ langTitle:"اپنی زبان منتخب کریں",undo:"↶ واپس",adNotReady:"ابھی کوئی ویڈیو دستیاب نہیں۔ ایک منٹ بعد دوبارہ کوشش کریں۔",adNoReward:"انعام کے لیے پوری ویڈیو دیکھیں۔",nothingUndo:"واپس کرنے کو کچھ نہیں",vib:"وائبریشن",dailyPz:"آج کا پزل",dailySub:"ہر روز نیا بورڈ · مسلسل {n}",dailyDone:"آج حل ہو گیا ✓ کل دوبارہ آئیں",gallery:"گیلری",galleryNote:"کسی دنیا کے تمام 30 لیول مکمل کریں اور اس کا شاہکار کھولیں۔",lockedArt:"🔒 {w} مکمل کریں",awards:"انعامات",claimed:"✓ وصول",achN:["پہلا قدم","بہتر ہو رہے ہیں","پزل ماسٹر","کمال پسند","وقت کو ہرائیں","جاری رہیں","ہفتے کا ہیرو","دنیا کا مسافر","مدد کی ضرورت نہیں"],achD:["اپنا پہلا لیول حل کریں","10 لیول حل کریں","50 لیول حل کریں","10 لیولز پر 3 ستارے حاصل کریں","5 وقت والے لیول جیتیں","3 دن مسلسل آج کا پزل کھیلیں","7 دن مسلسل آج کا پزل کھیلیں","ایک پوری دنیا مکمل کریں","بغیر اشارے کے وقت والا لیول جیتیں"],langSub:"آپ اسے بعد میں ترتیبات میں بدل سکتے ہیں۔",playTut:"▶ رہنمائی کھیلیں",tipsTitle:"مشورے",tips:["ٹائل پر ٹیپ کریں، یہ چوتھائی چکر گھومے گی۔","جب ٹائل کی تمام بیلیں ساتھ والی ٹائلوں سے جڑ جائیں تو وہ روشن ہو جاتی ہے۔","پھول بیل کا سرا ہیں: یہ صرف ایک طرف سے جڑتے ہیں۔ انہی سے شروع کریں۔","کنارے کی ٹائلیں کبھی بورڈ سے باہر کی طرف نہیں جاتیں۔","کم ٹیپس میں حل کریں اور 3 ستارے پائیں۔","پھنس گئے؟ ہر لیول میں 2 مفت اشارے ہیں۔","ہر پانچواں لیول وقت والا ہے، گھڑی پر نظر رکھیں۔"],
  arts:[["پھول پتی","ٹرک آرٹ"],["کاشی کاری","ملتانی نیلی ٹائلیں"],["شاہی جالی","مغل جالی"],["اجرک","سندھی بلاک پرنٹ"],["مہندی","مہندی کے نقش"],["نیون بازار","رات کی روشنیاں"]]},
 ar:{presents:"تقدّم",name:"نقش",artPuzzle:"لغز فني",tagline:"أدِر البلاطات، صِل الأغصان، وأضئ الفن.",
  play:"العب",cont:"متابعة",daily:"المكافأة اليومية",claim:"استلم",worlds:"العوالم",shop:"المتجر",settings:"الإعدادات",home:"⌂ الرئيسية",
@@ -365,7 +394,7 @@ ar:{presents:"تقدّم",name:"نقش",artPuzzle:"لغز فني",tagline:"أد�
  hintsN:"التلميحات",hintsD:"تلميحان مجانيان في كل مستوى، ثم 30 عملة لكل تلميح",skipN:"تخطي مستوى",skipD:"زر التخطي في أي مستوى (80، الصعب 120)",
  noAdsN:"بدون إعلانات ليوم",noAdsD:"العب بدون إعلانات لمدة 24 ساعة",adFreeUntil:"بلا إعلانات حتى {t}",watchN:"شاهد إعلانًا",watchD:"اربح 20 عملة مجانًا",watch:"شاهد",
  plus20:"+20 عملة",bought:"تم الشراء: {n}",resetT:"إعادة ضبط كل شيء؟",resetM:"سيمسح هذا مستوياتك ونجومك وعملاتك على هذا الجهاز.",resetY:"نعم، أعد الضبط",resetDone:"تمت إعادة الضبط",
- langTitle:"اختر لغتك",langSub:"يمكنك تغييرها لاحقًا من الإعدادات.",playTut:"▶ العب الشرح",tipsTitle:"نصائح",tips:["انقر على البلاطة لتدور ربع دورة.","تضيء البلاطة عندما تتصل كل أغصانها بالبلاطات المجاورة.","الزهور أطراف الأغصان: تتصل من جهة واحدة فقط. ابدأ بها.","بلاطات الحافة لا تشير أبدًا إلى خارج اللوحة.","حُلّ بنقرات أقل لتحصل على 3 نجوم.","علقت؟ في كل مستوى تلميحان مجانيان.","كل مستوى خامس موقوت، فانتبه للساعة."],
+ langTitle:"اختر لغتك",undo:"↶ تراجع",adNotReady:"لا يوجد فيديو متاح الآن. حاول بعد دقيقة.",adNoReward:"شاهد الفيديو كاملًا للحصول على المكافأة.",nothingUndo:"لا شيء للتراجع",vib:"الاهتزاز",dailyPz:"لغز اليوم",dailySub:"لوحة جديدة كل يوم · سلسلة {n}",dailyDone:"تم الحل اليوم ✓ عُد غدًا",gallery:"المعرض",galleryNote:"أكمل المستويات الثلاثين في عالم لتفتح تحفته.",lockedArt:"🔒 أكمل {w}",awards:"الإنجازات",claimed:"✓ تم",achN:["الخطوة الأولى","تتحسّن","سيّد الألغاز","المتقن","سباق الوقت","على الطريق","بطل الأسبوع","مستكشف العوالم","بلا مساعدة"],achD:["حُلّ مستواك الأول","حُلّ 10 مستويات","حُلّ 50 مستوى","احصل على 3 نجوم في 10 مستويات","اربح 5 مستويات موقوتة","العب لغز اليوم 3 أيام متتالية","العب لغز اليوم 7 أيام متتالية","أكمل عالمًا كاملًا","اربح مستوى موقوتًا بلا تلميحات"],langSub:"يمكنك تغييرها لاحقًا من الإعدادات.",playTut:"▶ العب الشرح",tipsTitle:"نصائح",tips:["انقر على البلاطة لتدور ربع دورة.","تضيء البلاطة عندما تتصل كل أغصانها بالبلاطات المجاورة.","الزهور أطراف الأغصان: تتصل من جهة واحدة فقط. ابدأ بها.","بلاطات الحافة لا تشير أبدًا إلى خارج اللوحة.","حُلّ بنقرات أقل لتحصل على 3 نجوم.","علقت؟ في كل مستوى تلميحان مجانيان.","كل مستوى خامس موقوت، فانتبه للساعة."],
  arts:[["فول بتي","فن الشاحنات"],["كاشي كاري","بلاط ملتان الأزرق"],["الشبكة الملكية","مشربية مغولية"],["أجرك","طباعة سندية"],["حناء","نقوش الحناء"],["سوق النيون","أضواء المدينة ليلًا"]]}
 };
 let lang="en";
@@ -421,12 +450,13 @@ function tileSVG(m,art,c,cls){
 }
 
 /* ---------- SAVE ---------- */
-const DEF={lang:"",tut:false,top:1,stars:{},coins:100,hints:3,adFree:0,sound:true,daily:{last:"",streak:0},since:0};
+const DEF={lang:"",tut:false,vib:true,dp:{last:"",streak:0,best:0},ach:{claimed:{},hardWins:0,nohint:0},top:1,stars:{},coins:100,hints:3,adFree:0,sound:true,daily:{last:"",streak:0},since:0};
 let save=JSON.parse(JSON.stringify(DEF));
 try{const s=JSON.parse(localStorage.getItem("phoolpatti2"));if(s)save=Object.assign(save,s)}catch(_){}
 const store=()=>{try{localStorage.setItem("phoolpatti2",JSON.stringify(save))}catch(_){}};
 if(save.top>1&&!save.tut)save.tut=true;
 lang=save.lang||"en";
+save.dp=save.dp||{last:"",streak:0,best:0};save.ach=save.ach||{claimed:{},hardWins:0,nohint:0};if(save.vib===undefined)save.vib=true;
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 const adFree=()=>save.adFree>Date.now();
 
@@ -442,15 +472,29 @@ function beep(f,d,type="sine",vol=.08,delay=0){
 const sfx={tick:()=>beep(620,.05,"triangle",.05),win:()=>[523,659,784,1046].forEach((f,i)=>beep(f,.25,"triangle",.09,i*.1)),
  coin:()=>{beep(988,.08,"square",.04);beep(1319,.15,"square",.04,.08)},fail:()=>{beep(300,.3,"sawtooth",.05);beep(200,.4,"sawtooth",.05,.25)},bad:()=>beep(180,.15,"square",.04)};
 
+/* native plugin lookup (Capacitor) */
+const _plugs={};
+function plug(n){
+  if(n in _plugs)return _plugs[n];
+  let v=null;const C=window.Capacitor;
+  try{if(C){if(C.Plugins&&C.Plugins[n])v=C.Plugins[n];else if(C.isNativePlatform&&C.isNativePlatform()&&C.registerPlugin)v=C.registerPlugin(n)}}catch(_){v=null}
+  return _plugs[n]=v;
+}
+function buzz(kind){
+  if(!save.vib)return;
+  try{const H=plug("Haptics");
+    if(H){kind==="win"?H.notification({type:"SUCCESS"}):kind==="bad"?H.notification({type:"WARNING"}):H.impact({style:"LIGHT"})}
+    else if(navigator.vibrate)navigator.vibrate(kind==="win"?[30,40,70]:kind==="bad"?[50,30,50]:12)}catch(_){}
+}
 /* ---------- UI HELPERS ---------- */
 const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),1800)};
 function hud(){$("coins").textContent=save.coins}
 function show(v){
-  ["home","worlds","game","shop","settings"].forEach(id=>$(id).hidden=id!==v);
+  ["home","worlds","game","shop","settings","gallery","awards"].forEach(id=>$(id).hidden=id!==v);
   $("homeBtn").hidden=v==="home";
   if(v!=="game")stopTimer();
   window.scrollTo(0,0);hud();
-  if(v==="home")drawHome();if(v==="worlds")drawWorlds();if(v==="shop")drawShop();if(v==="settings")drawSet();
+  if(v==="home")drawHome();if(v==="worlds")drawWorlds();if(v==="shop")drawShop();if(v==="settings")drawSet();if(v==="gallery")drawGal();if(v==="awards")drawAch();
 }
 const openM=id=>$(id).classList.add("on"),closeM=id=>$(id).classList.remove("on");
 function ask(title,msg,yes,fn){$("aT").textContent=title;$("aMsg").textContent=msg;$("aYes").textContent=yes;ask.fn=fn;openM("mAsk")}
@@ -465,6 +509,53 @@ function showAd(after){
 }
 $("adClose").addEventListener("click",()=>{closeM("mAd");const f=showAd.after;showAd.after=null;f&&f()});
 
+/* ---------- REAL ADS (Google AdMob) ----------
+   These are Google's official TEST ad units. Before release, replace them
+   with your own ad unit IDs from admob.google.com (Apps > Ad units).      */
+const AD_UNITS={
+  rewarded:"ca-app-pub-3940256099942544/5224354917",
+  interstitial:"ca-app-pub-3940256099942544/1033173712"
+};
+let adBusy=false,adPending=null,adRewarded=false;const adReady={r:false,i:false};
+const AdMob=plug("AdMob");
+function adLoadR(){if(!AdMob)return;AdMob.prepareRewardVideoAd({adId:AD_UNITS.rewarded}).then(()=>{adReady.r=true}).catch(()=>{adReady.r=false;setTimeout(adLoadR,30000)})}
+function adLoadI(){if(!AdMob)return;AdMob.prepareInterstitial({adId:AD_UNITS.interstitial}).then(()=>{adReady.i=true}).catch(()=>{adReady.i=false;setTimeout(adLoadI,30000)})}
+function adFinish(kind){
+  setTimeout(()=>{
+    adBusy=false;const p=adPending;adPending=null;
+    if(kind==="r"){adReady.r=false;adLoadR()}else{adReady.i=false;adLoadI()}
+    if(!p)return;
+    if(p.kind==="i"||adRewarded)p.after&&p.after();else toast(tx("adNoReward"));
+  },300);
+}
+async function adInit(){
+  if(!AdMob)return;
+  try{
+    await AdMob.initialize({});
+    try{const ci=await AdMob.requestConsentInfo();if(ci&&ci.isConsentFormAvailable&&ci.status==="REQUIRED")await AdMob.showConsentForm()}catch(_){}
+    AdMob.addListener("onRewardedVideoAdReward",()=>{adRewarded=true});
+    AdMob.addListener("onRewardedVideoAdDismissed",()=>adFinish("r"));
+    AdMob.addListener("onRewardedVideoAdFailedToShow",()=>adFinish("r"));
+    AdMob.addListener("interstitialAdDismissed",()=>adFinish("i"));
+    AdMob.addListener("interstitialAdFailedToShow",()=>adFinish("i"));
+    adLoadR();adLoadI();
+  }catch(_){}
+}
+/* rewarded: give the prize only when the video was watched */
+function showReward(after){
+  if(!AdMob)return showAd(after);
+  if(!adReady.r||adBusy){toast(tx("adNotReady"));if(!adReady.r)adLoadR();return}
+  adBusy=true;adRewarded=false;adPending={kind:"r",after};
+  AdMob.showRewardVideoAd().catch(()=>{adBusy=false;adPending=null;toast(tx("adNotReady"))});
+}
+/* interstitial: never block the player; if no ad is loaded just continue */
+function showInter(after){
+  if(!AdMob)return showAd(after);
+  if(!adReady.i||adBusy)return after();
+  adBusy=true;adPending={kind:"i",after};
+  AdMob.showInterstitial().catch(()=>{adBusy=false;adPending=null;after()});
+}
+
 /* ---------- LEVEL MATH ---------- */
 const worldOf=l=>Math.floor((l-1)/PER);
 const artOf=l=>ARTS[worldOf(l)%NW];
@@ -475,6 +566,7 @@ function dims(l){
   const w=worldOf(l),k=lw(l);
   let c=Math.min(3+Math.floor((k-1)/6)+Math.min(w,3),9),r=Math.min(c+(k%2===0?1:0),11);
   if(isHard(l)){c=Math.min(c+1,9);r=Math.min(r+1,11)}
+  else if(k>1&&(k-1)%5===0){c=Math.max(3,c-1);r=Math.max(3,r-1)}
   const loop=(w===0&&k<6)?0:Math.min(.05+.025*w,.22)+(isHard(l)?.06:0);
   return[c,r,loop];
 }
@@ -484,28 +576,15 @@ const skipCost=l=>isHard(l)?120:80;
 
 /* ---------- GAME STATE ---------- */
 const FREE_HINTS=2,HINT_COST=30;
-let tut=null,L=1,cols,rows,base,r,turns,taps,minT,hintsUsed,done,art,pal,timeLeft=0,timeTotal=0,tid=null,extraUsed=0,locked=new Set();
+let daily=null,undoStack=[],tut=null,L=1,cols,rows,base,r,turns,taps,minT,hintsUsed,done,art,pal,timeLeft=0,timeTotal=0,tid=null,extraUsed=0,locked=new Set();
 
 function build(l,fresh){
-  tut=null;$("tutBox").hidden=true;$("hint").hidden=false;$("skip").hidden=false;
+  tut=null;$("tutBox").hidden=true;$("hint").hidden=false;$("skip").hidden=false;$("undo").hidden=false;
   L=l;const [c,rw,loop]=dims(l);cols=c;rows=rw;art=artOf(l);pal=art.pals[(lw(l)-1)%art.pals.length];
-  const rand=rng(l*7919+13),n=cols*rows;
-  base=new Array(n).fill(0);
-  const seen=new Array(n).fill(false),st=[Math.floor(rand()*n)];seen[st[0]]=true;
-  while(st.length){
-    const cur=st[st.length-1],x=cur%cols,y=Math.floor(cur/cols);
-    const opts=DIRS.filter(([,dx,dy])=>{const nx=x+dx,ny=y+dy;return nx>=0&&ny>=0&&nx<cols&&ny<rows&&!seen[ny*cols+nx]});
-    if(!opts.length){st.pop();continue}
-    const [b,dx,dy,o]=opts[Math.floor(rand()*opts.length)],nb=(y+dy)*cols+x+dx;
-    base[cur]|=b;base[nb]|=o;seen[nb]=true;st.push(nb);
-  }
-  if(loop)for(let i=0;i<n;i++){const x=i%cols,y=Math.floor(i/cols);
-    if(x<cols-1&&rand()<loop){base[i]|=E;base[i+1]|=W}
-    if(y<rows-1&&rand()<loop*.7){base[i]|=S;base[i+cols]|=N}}
-  r=base.map(()=>Math.floor(rand()*4));
-  if(r.every((k,i)=>rotN(base[i],k)===base[i]))r[0]=(r[0]+1)%4;
+  genBoard(l*7919+13,loop);const n=cols*rows;
+  daily=null;$("undo").hidden=false;undoStack=[];
   turns=r.slice();taps=0;hintsUsed=0;done=false;extraUsed=0;locked=new Set();
-  minT=r.reduce((s,k,i)=>{for(let t=0;t<4;t++)if(rotN(base[i],k+t)===base[i])return s+t;return s},0);
+  minT=r.reduce((s,k,i)=>{for(let q=0;q<4;q++)if(rotN(base[i],k+q)===base[i])return s+q;return s},0);
   timeTotal=timeLeft=isHard(L)?timeFor(n,minT,art):0;
   const cur=save.cur;
   if(fresh)save.cur=null;
@@ -521,7 +600,24 @@ function build(l,fresh){
   else $("timeBox").hidden=true;
   keep();
 }
-function keep(){if(done||tut)return;save.cur={L,r,turns,taps,hints:hintsUsed,extra:extraUsed,locked:[...locked],time:timeLeft};store()}
+function genBoard(seed,loop){
+  const rand=rng(seed),n=cols*rows;
+  base=new Array(n).fill(0);
+  const seen=new Array(n).fill(false),st=[Math.floor(rand()*n)];seen[st[0]]=true;
+  while(st.length){
+    const cur=st[st.length-1],x=cur%cols,y=Math.floor(cur/cols);
+    const opts=DIRS.filter(([,dx,dy])=>{const nx=x+dx,ny=y+dy;return nx>=0&&ny>=0&&nx<cols&&ny<rows&&!seen[ny*cols+nx]});
+    if(!opts.length){st.pop();continue}
+    const [b,dx,dy,o]=opts[Math.floor(rand()*opts.length)],nb=(y+dy)*cols+x+dx;
+    base[cur]|=b;base[nb]|=o;seen[nb]=true;st.push(nb);
+  }
+  if(loop)for(let i=0;i<n;i++){const x=i%cols,y=Math.floor(i/cols);
+    if(x<cols-1&&rand()<loop){base[i]|=E;base[i+1]|=W}
+    if(y<rows-1&&rand()<loop*.7){base[i]|=S;base[i+cols]|=N}}
+  r=base.map(()=>Math.floor(rand()*4));
+  if(r.every((k,i)=>rotN(base[i],k)===base[i]))r[0]=(r[0]+1)%4;
+}
+function keep(){if(done||tut||daily)return;save.cur={L,r,turns,taps,hints:hintsUsed,extra:extraUsed,locked:[...locked],time:timeLeft};store()}
 function stopTimer(){clearInterval(tid);tid=null}
 function showTime(){const m=Math.floor(timeLeft/60),s=timeLeft%60;$("time").textContent=m+":"+String(s).padStart(2,"0");$("timeBox").classList.toggle("warn",timeLeft<=10)}
 function tick(){if(done)return stopTimer();timeLeft--;showTime();if(timeLeft%5===0)keep();if(timeLeft<=5&&timeLeft>0)beep(880,.06,"square",.04);if(timeLeft<=0){stopTimer();done=true;save.cur=null;store();sfx.fail();openM("mFail")}}
@@ -533,7 +629,7 @@ function render(){
   f.classList.remove("win");
   $("plate").textContent=art.plate;
   const w=worldOf(L);
-  if(tut)$("gTitle").innerHTML=`${tx("howTo")}<small>${tx("howSub")}</small>`;else $("gTitle").innerHTML=`${tx("level",{n:L})}${isHard(L)?`<span class="hardTag">${tx("hard")}</span>`:""}<small>${artName(w)}${season(w)>1?" · "+tx("season",{n:season(w)}):""} · ${lw(L)}/${PER}</small>`;
+  if(daily)$("gTitle").innerHTML=`${tx("dailyPz")}<small>${artName(daily.w)} · ${new Date().toLocaleDateString()}</small>`;else if(tut)$("gTitle").innerHTML=`${tx("howTo")}<small>${tx("howSub")}</small>`;else $("gTitle").innerHTML=`${tx("level",{n:L})}${isHard(L)?`<span class="hardTag">${tx("hard")}</span>`:""}<small>${artName(w)}${season(w)>1?" · "+tx("season",{n:season(w)}):""} · ${lw(L)}/${PER}</small>`;
   $("taps").textContent=0;
   const b=$("board");b.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
   b.innerHTML=base.map((m,i)=>`<button class="t" data-i="${i}" aria-label="Tile ${i+1}, tap to turn">${tileSVG(m,art,pal,"r")}</button>`).join("");
@@ -556,7 +652,10 @@ function turn(i,by=1){
 }
 let lastEarn=0;
 function win(){
-  done=true;stopTimer();save.cur=null;$("frame").classList.add("win");sfx.win();
+  done=true;stopTimer();buzz("win");
+  if(daily)return dailyWin();
+  save.cur=null;$("frame").classList.add("win");sfx.win();
+  if(isHard(L)){save.ach.hardWins=(save.ach.hardWins||0)+1;if(!hintsUsed)save.ach.nohint=1}
   let st=taps<=minT?3:taps<=Math.ceil(minT*1.5)+2?2:1;
   if(hintsUsed)st=Math.min(st,hintsUsed>1?1:2);
   if(extraUsed)st=Math.min(st,2);
@@ -570,17 +669,25 @@ function win(){
     $("wStars").innerHTML=[1,2,3].map(k=>`<span class="${k<=st?"on":""}">★</span>`).join("");
     $("wMsg").textContent=tx("winMsg",{t:taps,m:minT})+(hintsUsed?tx("hintsUsed",{n:hintsUsed}):"")+(isHard(L)?tx("spare",{s:timeLeft}):"");
     $("wEarn").innerHTML=`<i class="coin"></i> +${lastEarn}${first?"":tx("replayTag")}`;
-    $("wDouble").hidden=false;$("wNext").textContent=isHard(L+1)?tx("nextHard"):tx("next");
+    $("wDouble").hidden=false;$("wReplay").hidden=false;$("wNext").textContent=isHard(L+1)?tx("nextHard"):tx("next");
     hud();sfx.coin();openM("mWin");
   },850);
 }
-function maybeAd(then){if(!adFree()&&save.since>=3){save.since=0;store();showAd(then)}else then()}
+function maybeAd(then){if(!adFree()&&save.since>=3){save.since=0;store();showInter(then)}else then()}
 
 /* ---------- GAME EVENTS ---------- */
 $("board").addEventListener("click",e=>{const t=e.target.closest(".t");if(!t||done)return;
   if(locked.has(+t.dataset.i)){toast(tx("hintLocked"));return}
-  if(tut&&tut.p===1&&+t.dataset.i!==TUT[tut.s].i){toast(tx("tapGlow"));sfx.bad();return}
-  taps++;$("taps").textContent=taps;sfx.tick();turn(+t.dataset.i)});
+  if(tut&&tut.p===1&&+t.dataset.i!==TUT[tut.s].i){toast(tx("tapGlow"));sfx.bad();buzz("bad");return}
+  taps++;$("taps").textContent=taps;sfx.tick();buzz("tap");undoStack.push(+t.dataset.i);if(undoStack.length>50)undoStack.shift();turn(+t.dataset.i)});
+$("undo").addEventListener("click",()=>{
+  if(done)return;
+  while(undoStack.length&&locked.has(undoStack[undoStack.length-1]))undoStack.pop();
+  if(!undoStack.length){toast(tx("nothingUndo"));return}
+  const i=undoStack.pop();r[i]=(r[i]+3)%4;turns[i]-=1;
+  $("board").children[i].querySelector("g.r").style.transform=`rotate(${turns[i]*90}deg)`;
+  sfx.tick();light();keep();
+});
 function useHint(){
   const cur=current();
   const wrong=base.map((_,i)=>i).filter(i=>rotN(base[i],r[i])!==base[i]&&!locked.has(i));
@@ -605,10 +712,10 @@ $("hint").addEventListener("click",()=>{
 $("reset").addEventListener("click",()=>tut?startTut():build(L,true));
 function doSkip(){const c=skipCost(L);ask(tx("skipT"),tx("skipM",{n:L+1,c}),tx("skipY",{c}),()=>{if(spend(c)){closeM("mFail");save.cur=null;save.top=Math.max(save.top,L+1);store();build(L+1)}})}
 $("skip").addEventListener("click",doSkip);
-$("wNext").addEventListener("click",()=>{closeM("mWin");maybeAd(()=>build(L+1))});
+$("wNext").addEventListener("click",()=>{closeM("mWin");if(daily){show("home");return}maybeAd(()=>build(L+1))});
 $("wReplay").addEventListener("click",()=>{closeM("mWin");build(L,true)});
 $("wHome").addEventListener("click",()=>{closeM("mWin");show("home")});
-$("wDouble").addEventListener("click",()=>{closeM("mWin");showAd(()=>{earn(lastEarn);toast(tx("doubled",{n:lastEarn}));$("wDouble").hidden=true;openM("mWin")})});
+$("wDouble").addEventListener("click",()=>{closeM("mWin");showReward(()=>{earn(lastEarn);toast(tx("doubled",{n:lastEarn}));$("wDouble").hidden=true;openM("mWin")})});
 $("fMore").addEventListener("click",()=>{if(spend(40)){closeM("mFail");timeLeft=30;extraUsed++;done=false;showTime();keep();tid=setInterval(tick,1000)}});
 $("fRetry").addEventListener("click",()=>{closeM("mFail");build(L,true)});
 $("fSkip").addEventListener("click",doSkip);
@@ -621,6 +728,9 @@ function drawHome(){
   const set=[0,1,2,3,4].map(k=>ARTS[k%NW]);
   $("heroArt").innerHTML=masks.map((m,i)=>{const ar=ARTS[Math.floor(i/5)%NW];return tileSVG(m,ar,ar.pals[0])}).join("");
   $("playBtn").firstChild.textContent=save.cur?tx("cont"):tx("play");
+  const dDone=save.dp.last===today();
+  $("dailyPz").disabled=dDone;$("dailyPzTxt").textContent=dDone?tx("dailyDone"):tx("dailySub",{n:dpStreakNow()});
+  const ready=achReady();$("achBadge").hidden=!ready;$("achBadge").textContent=ready;
   $("playSub").textContent=`${tx("level",{n:nl})} · ${artName(worldOf(nl))}${isHard(nl)?" · "+tx("hard"):""}`;
   const d=save.daily;const t=today();
   if(d.last!==t){const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate();
@@ -638,10 +748,11 @@ const TUT_STEPS=4;
 function setBoard(c,rw,b,rr){cols=c;rows=rw;base=b;r=rr;turns=r.slice();taps=0;hintsUsed=0;done=false;extraUsed=0;locked=new Set();
   minT=r.reduce((s,k,i)=>{for(let q=0;q<4;q++)if(rotN(base[i],k+q)===base[i])return s+q;return s},0)}
 function startTut(){
+  daily=null;
   stopTimer();closeM("mTut");
   tut={s:0,p:1};L=1;art=ARTS[0];pal=art.pals[0];
   setBoard(3,2,[2,10,12,2,10,9],[0,1,3,2,0,0]);
-  $("timeBox").hidden=true;$("hint").hidden=true;$("skip").hidden=true;$("tutBox").hidden=false;
+  $("timeBox").hidden=true;$("hint").hidden=true;$("skip").hidden=true;$("undo").hidden=true;$("tutBox").hidden=false;daily=null;undoStack=[];
   render();tutShow();
 }
 function tutShow(){
@@ -684,6 +795,72 @@ $("mSet").addEventListener("click",()=>show("settings"));
 $("homeBtn").addEventListener("click",()=>show("home"));
 $("coinPill").addEventListener("click",()=>show("shop"));
 
+/* ---------- DAILY PUZZLE ---------- */
+const dayKey=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+function yesterday(){const y=new Date();y.setDate(y.getDate()-1);return dayKey(y)}
+function dpStreakNow(){return save.dp.last===today()||save.dp.last===yesterday()?save.dp.streak:0}
+function dayNum(){const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
+function startDaily(){
+  stopTimer();tut=null;
+  const dn=dayNum(),w=dn%NW;
+  daily={w};L=1;art=ARTS[w];pal=art.pals[dn%art.pals.length];cols=6;rows=7;
+  genBoard(dn*104729+7,.12);
+  turns=r.slice();taps=0;hintsUsed=0;done=false;extraUsed=0;locked=new Set();undoStack=[];
+  minT=r.reduce((s,k,i)=>{for(let q=0;q<4;q++)if(rotN(base[i],k+q)===base[i])return s+q;return s},0);
+  $("tutBox").hidden=true;$("timeBox").hidden=true;$("hint").hidden=false;$("skip").hidden=true;$("undo").hidden=false;
+  render();
+}
+function dailyWin(){
+  $("frame").classList.add("win");sfx.win();
+  let st=taps<=minT?3:taps<=Math.ceil(minT*1.5)+2?2:1;if(hintsUsed)st=Math.min(st,hintsUsed>1?1:2);
+  const first=save.dp.last!==today();let streak=dpStreakNow();
+  if(first){streak=save.dp.last===yesterday()?save.dp.streak+1:1;save.dp={last:today(),streak,best:Math.max(save.dp.best||0,streak)}}
+  lastEarn=first?40+Math.min(10*(streak-1),60):0;save.coins+=lastEarn;store();
+  setTimeout(()=>{
+    $("wT").textContent=tx("win")[st];
+    $("wStars").innerHTML=[1,2,3].map(k=>`<span class="${k<=st?"on":""}">★</span>`).join("");
+    $("wMsg").textContent=tx("winMsg",{t:taps,m:minT})+" · "+tx("dailySub",{n:streak}).split(" · ").pop();
+    $("wEarn").innerHTML=`<i class="coin"></i> +${lastEarn}`;
+    $("wDouble").hidden=!lastEarn;$("wReplay").hidden=true;$("wNext").textContent=tx("homeB");
+    hud();sfx.coin();openM("mWin");
+  },850);
+}
+$("dailyPz").addEventListener("click",()=>{show("game");startDaily()});
+
+/* ---------- GALLERY ---------- */
+function drawGal(){
+  $("galGrid").innerHTML=Array.from({length:NW},(_,w)=>{
+    const a=ARTS[w],open=save.top>(w+1)*PER,c=5,rw=5;
+    const sv=[cols,rows,base,r];cols=c;rows=rw;genBoard(5000+w*31,.15);const masks=base.slice();[cols,rows,base,r]=sv;
+    const tiles=masks.map((m,i)=>tileSVG(m,a,a.pals[(i+w)%a.pals.length])).join("");
+    return `<div class="gc${open?"":" lk"}"><div class="gb" style="grid-template-columns:repeat(${c},minmax(0,1fr))">${tiles}</div><b>${artName(w)}</b><span>${open?artSub(w):tx("lockedArt",{w:artName(w)})}</span></div>`;
+  }).join("");
+}
+$("mGal").addEventListener("click",()=>show("gallery"));
+
+/* ---------- ACHIEVEMENTS ---------- */
+const ACH=[
+ {id:"first",goal:1,cur:()=>Object.keys(save.stars).length,rw:20},
+ {id:"l10",goal:10,cur:()=>Object.keys(save.stars).length,rw:50},
+ {id:"l50",goal:50,cur:()=>Object.keys(save.stars).length,rw:150},
+ {id:"perf10",goal:10,cur:()=>Object.values(save.stars).filter(x=>x===3).length,rw:80},
+ {id:"hard5",goal:5,cur:()=>save.ach.hardWins||0,rw:80},
+ {id:"d3",goal:3,cur:()=>Math.max(save.dp.best||0,dpStreakNow()),rw:60},
+ {id:"d7",goal:7,cur:()=>Math.max(save.dp.best||0,dpStreakNow()),rw:150},
+ {id:"world",goal:1,cur:()=>save.top>PER?1:0,rw:100},
+ {id:"nohint",goal:1,cur:()=>save.ach.nohint||0,rw:50}
+];
+const achReady=()=>ACH.filter(a=>!save.ach.claimed[a.id]&&a.cur()>=a.goal).length;
+function drawAch(){
+  const N_=tx("achN"),D_=tx("achD");
+  $("achList").innerHTML=ACH.map((a,i)=>{const c=Math.min(a.cur(),a.goal),got=save.ach.claimed[a.id],can=!got&&c>=a.goal;
+    const btn=got?`<span style="font-weight:700;color:var(--sun)">${tx("claimed")}</span>`:`<button class="btn hl" data-a="${i}" ${can?"":"disabled style='opacity:.4'"}><i class="coin"></i>${a.rw}</button>`;
+    return `<div class="item"><span class="ic">${got?"🏆":can?"🎁":"🔒"}</span><div><b>${N_[i]}</b><span>${D_[i]} · ${c}/${a.goal}</span><div class="prog2"><i style="width:${c/a.goal*100}%"></i></div></div>${btn}</div>`}).join("");
+}
+$("achList").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const a=ACH[+b.dataset.a];
+  if(save.ach.claimed[a.id]||a.cur()<a.goal)return;save.ach.claimed[a.id]=1;earn(a.rw);buzz("win");toast(tx("plusCoins",{n:a.rw}));drawAch()});
+$("mAch").addEventListener("click",()=>show("awards"));
+
 /* ---------- WORLDS ---------- */
 function drawWorlds(){
   const cur=worldOf(save.top),count=Math.max(NW,cur+2);
@@ -719,11 +896,12 @@ function drawShop(){
     return `<div class="item"><span class="ic">${it.ic}</span><div><b>${tx(it.n)}</b><span>${d}</span></div>${btn}</div>`}).join("");
 }
 $("items").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const it=ITEMS[+b.dataset.i];
-  if(it.cost<0){showAd(()=>{earn(20);toast(tx("plus20"));drawShop()});return}
+  if(it.cost<0){showReward(()=>{earn(20);toast(tx("plus20"));drawShop()});return}
   if(spend(it.cost)){it.buy();store();hud();sfx.coin();toast(tx("bought",{n:tx(it.n)}));drawShop()}});
 
 /* ---------- SETTINGS ---------- */
-function drawSet(){$("sndBtn").textContent=save.sound?tx("on"):tx("off");$("langBtn").textContent=LANGS[lang]}
+function drawSet(){$("sndBtn").textContent=save.sound?tx("on"):tx("off");$("vibBtn").textContent=save.vib?tx("on"):tx("off");$("langBtn").textContent=LANGS[lang]}
+$("vibBtn").addEventListener("click",()=>{save.vib=!save.vib;store();drawSet();buzz("tap")});
 $("sndBtn").addEventListener("click",()=>{save.sound=!save.sound;store();drawSet();sfx.tick()});
 $("resetAll").addEventListener("click",()=>ask(tx("resetT"),tx("resetM"),tx("resetY"),()=>{const keepLang=save.lang;save=JSON.parse(JSON.stringify(DEF));save.lang=keepLang;save.tut=true;store();show("home");toast(tx("resetDone"))}));
 
@@ -734,7 +912,7 @@ function applyLang(){
   $("langSub").textContent=tx("langSub");
   $("tipList").innerHTML=tx("tips").map(x=>"<li style='margin-bottom:6px'>🌸 "+x.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))+"</li>").join("");
   hud();
-  const v=["home","worlds","shop","settings","game"].find(id=>!$(id).hidden);
+  const v=["home","worlds","shop","settings","game","gallery","awards"].find(id=>!$(id).hidden);
   if(v==="game"){render();if(tut)tutShow()}else if(v)show(v);
 }
 function setLang(l){lang=l;save.lang=l;store();applyLang()}
@@ -745,17 +923,18 @@ $("hClose").addEventListener("click",()=>closeM("mHelp"));
 $("hTut").addEventListener("click",()=>{closeM("mHelp");show("game");startTut()});
 /* ---------- PHONE BACK BUTTON ---------- */
 function onBack(minimize){
-  if($("mAd").classList.contains("on"))return;
+  if($("mAd").classList.contains("on")||adBusy)return;
   if($("mLang").classList.contains("on")){if(save.lang)closeM("mLang");return}
   const open=[...document.querySelectorAll(".modal.on")];
   if(open.length){open.forEach(m=>m.classList.remove("on"));if($("game").hidden)return;show("home");return}
   if($("home").hidden){show("home");return}
   minimize&&minimize();
 }
-try{const capApp=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
+try{const capApp=plug("App");
   if(capApp)capApp.addListener("backButton",()=>onBack(()=>capApp.minimizeApp()))}catch(_){}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")onBack()});
-applyLang();hud();show("home");
+if(/[?&]test\b/.test(location.search))window.__g={get base(){return base},get r(){return r},get minT(){return minT},get L(){return L},get save(){return save},get daily(){return daily},get timeLeft(){return timeLeft},set timeLeft(v){timeLeft=v},rotN,build,startDaily};
+applyLang();hud();show("home");adInit();
 const sp=$("splash"),hideS=()=>{if(!sp.isConnected)return;sp.classList.add("out");setTimeout(()=>sp.remove(),600);if(!save.lang)setTimeout(()=>openM("mLang"),350)};
 sp.addEventListener("click",hideS);setTimeout(hideS,2300);
 }

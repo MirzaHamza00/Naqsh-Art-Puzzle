@@ -1,4 +1,4 @@
-name: Build test APK
+name: Build test APK and Play Store bundle
 
 on:
   push:
@@ -7,6 +7,11 @@ on:
 
 permissions:
   contents: write
+
+env:
+  # AdMob APP ID (not an ad unit ID). This is Google's test app ID.
+  # Replace with your own from admob.google.com > Apps > App settings.
+  ADMOB_APP_ID: ca-app-pub-3940256099942544~3347511713
 
 jobs:
   build:
@@ -32,6 +37,16 @@ jobs:
       - name: Create the Android project
         run: npx cap add android
 
+      - name: Configure Android (target SDK 36, AdMob, version)
+        run: |
+          sed -i -E 's/compileSdkVersion = [0-9]+/compileSdkVersion = 36/; s/targetSdkVersion = [0-9]+/targetSdkVersion = 36/' android/variables.gradle
+          echo "android.suppressUnsupportedCompileSdk=36" >> android/gradle.properties
+          sed -i "s#</application>#    <meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"${ADMOB_APP_ID}\"/>\n    </application>#" android/app/src/main/AndroidManifest.xml
+          sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
+          cat android/variables.gradle
+          grep -n "APPLICATION_ID" android/app/src/main/AndroidManifest.xml
+          grep -n "versionCode\|versionName" android/app/build.gradle
+
       - name: Make app icons and splash
         run: npx capacitor-assets generate --android --iconBackgroundColor "#13462f" --splashBackgroundColor "#3B2C85" --splashBackgroundColorDark "#3B2C85"
 
@@ -42,8 +57,10 @@ jobs:
         run: |
           chmod +x android/gradlew
           cd android
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleDebug bundleRelease --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk ../Naqsh-test.apk
+          cp app/build/outputs/bundle/release/app-release.aab ../Naqsh-unsigned.aab
+          grep -ho 'targetSdkVersion="[0-9]*"' app/build/intermediates/merged_manifest/release/*/AndroidManifest.xml app/build/intermediates/merged_manifests/release/*/AndroidManifest.xml 2>/dev/null | head -1 || true
 
       - name: Publish the APK as a release (easy phone download)
         uses: softprops/action-gh-release@v2
@@ -51,10 +68,14 @@ jobs:
           tag_name: test-${{ github.run_number }}
           name: Naqsh test build ${{ github.run_number }}
           prerelease: true
-          files: Naqsh-test.apk
+          files: |
+            Naqsh-test.apk
+            Naqsh-unsigned.aab
 
       - name: Keep a copy in the run
         uses: actions/upload-artifact@v4
         with:
           name: Naqsh-test-apk
-          path: Naqsh-test.apk
+          path: |
+            Naqsh-test.apk
+            Naqsh-unsigned.aab
