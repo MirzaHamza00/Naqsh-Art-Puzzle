@@ -90,7 +90,7 @@ html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] h3{line-height:1.6}
 #dailyPz .dp{font-size:30px}
 #dailyPz b{display:block;font-size:18px}
 #dailyPz span{color:#cfe2ff;font-size:14px}
-#dailyPz:disabled{opacity:.75;cursor:default}
+#dailyPz.done{opacity:.85}
 .menu button{min-height:76px;border:0;border-radius:18px;background:var(--card);font-weight:800;font-size:16px;line-height:1.2}
 .menu button span{display:block;font-size:26px}
 #dailyCard{margin-top:14px;border-radius:18px;padding:14px 16px;background:linear-gradient(90deg,#7a1340,#c2185b);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -342,7 +342,7 @@ en:{presents:"presents",name:"Naqsh",artPuzzle:"Art Puzzle",tagline:"Turn the ti
  hintsN:"Hints",hintsD:"2 free in every level, then 30 coins each from the Hint button",skipN:"Skip a level",skipD:"Use the Skip button in any level (80, hard 120)",
  noAdsN:"No ads for 1 day",noAdsD:"Play without ads for 24 hours",adFreeUntil:"Ad-free until {t}",watchN:"Watch an ad",watchD:"Earn 20 free coins",watch:"Watch",
  plus20:"+20 coins",bought:"Bought: {n}",resetT:"Reset everything?",resetM:"This clears your levels, stars and coins on this device.",resetY:"Yes, reset",resetDone:"Progress reset",
- langTitle:"Choose your language",undo:"↶ Undo",adNotReady:"No video available right now. Try again in a minute.",adNoReward:"Watch the full video to get the reward.",nothingUndo:"Nothing to undo",vib:"Vibration",dailyPz:"Daily puzzle",dailySub:"A new board every day · streak {n}",dailyDone:"Solved today ✓ Come back tomorrow",gallery:"Gallery",galleryNote:"Finish all 30 levels of a world to unlock its masterpiece.",lockedArt:"🔒 Finish {w}",awards:"Awards",claimed:"✓ Claimed",achN:["First steps","Getting good","Puzzle master","Perfectionist","Beat the clock","On a roll","Week warrior","World explorer","No help needed"],achD:["Solve your first level","Solve 10 levels","Solve 50 levels","Earn 3 stars on 10 levels","Win 5 timed levels","Play the daily puzzle 3 days in a row","Play the daily puzzle 7 days in a row","Finish a whole world","Win a timed level without hints"],langSub:"You can change this later in Settings.",playTut:"▶ Play the tutorial",tipsTitle:"Tips",tips:["Tap a tile to turn it a quarter turn.","A tile lights up when all its vines connect to its neighbours.","Flowers are vine ends: they connect on one side only. Start with them.","Tiles on the edge can never point outside the board.","Solve with fewer taps to earn 3 stars.","Stuck? Every level has 2 free hints.","Every 5th level is timed, so watch the clock."],
+ langTitle:"Choose your language",undo:"↶ Undo",noCoinsT:"Not enough coins",hintAdM:"Watch a short video to get a free hint.",skipAdM:"Watch a short video to skip this level for free.",timeAdM:"Watch a short video to get 30 more seconds.",watchAdY:"▶ Watch video",adNotReady:"No video available right now. Try again in a minute.",adNoReward:"Watch the full video to get the reward.",nothingUndo:"Nothing to undo",vib:"Vibration",dailyPz:"Daily puzzle",dailySub:"A new board every day · streak {n}",dailyDone:"Solved today ✓ Tap to play again",gallery:"Gallery",galleryNote:"Finish all 30 levels of a world to unlock its masterpiece.",lockedArt:"🔒 Finish {w}",awards:"Awards",claimed:"✓ Claimed",achN:["First steps","Getting good","Puzzle master","Perfectionist","Beat the clock","On a roll","Week warrior","World explorer","No help needed"],achD:["Solve your first level","Solve 10 levels","Solve 50 levels","Earn 3 stars on 10 levels","Win 5 timed levels","Play the daily puzzle 3 days in a row","Play the daily puzzle 7 days in a row","Finish a whole world","Win a timed level without hints"],langSub:"You can change this later in Settings.",playTut:"▶ Play the tutorial",tipsTitle:"Tips",tips:["Tap a tile to turn it a quarter turn.","A tile lights up when all its vines connect to its neighbours.","Flowers are vine ends: they connect on one side only. Start with them.","Tiles on the edge can never point outside the board.","Solve with fewer taps to earn 3 stars.","Stuck? Every level has 2 free hints.","Every 5th level is timed, so watch the clock."],
  arts:[["Phool Patti","Truck art"],["Kashi Kari","Multani blue tiles"],["Shahi Jaali","Mughal lattice"],["Ajrak","Sindhi block print"],["Mehndi","Henna patterns"],["Neon Bazaar","City lights at night"]]},
 ur:{presents:"پیش کرتا ہے",name:"نقش",artPuzzle:"آرٹ پزل",tagline:"ٹائلیں گھمائیں، بیلیں جوڑیں، فن کو روشن کریں۔",
  play:"کھیلیں",cont:"جاری رکھیں",daily:"روزانہ انعام",claim:"وصول کریں",worlds:"دنیائیں",shop:"دکان",settings:"ترتیبات",home:"⌂ ہوم",
@@ -368,7 +368,7 @@ ur:{presents:"پیش کرتا ہے",name:"نقش",artPuzzle:"آرٹ پزل",tagl
  hintsN:"اشارے",hintsD:"ہر لیول میں 2 مفت، پھر اشارہ بٹن سے 30 سکے فی اشارہ",skipN:"لیول چھوڑنا",skipD:"کسی بھی لیول میں اسکپ بٹن (80، مشکل 120)",
  noAdsN:"ایک دن بغیر اشتہار",noAdsD:"24 گھنٹے بغیر اشتہار کھیلیں",adFreeUntil:"{t} تک اشتہار نہیں",watchN:"اشتہار دیکھیں",watchD:"20 مفت سکے کمائیں",watch:"دیکھیں",
  plus20:"+20 سکے",bought:"خرید لیا: {n}",resetT:"سب کچھ ری سیٹ کریں؟",resetM:"اس سے اس ڈیوائس پر آپ کے لیول، ستارے اور سکے ختم ہو جائیں گے۔",resetY:"ہاں، ری سیٹ کریں",resetDone:"پیش رفت ری سیٹ ہو گئی",
- langTitle:"اپنی زبان منتخب کریں",undo:"↶ واپس",adNotReady:"ابھی کوئی ویڈیو دستیاب نہیں۔ ایک منٹ بعد دوبارہ کوشش کریں۔",adNoReward:"انعام کے لیے پوری ویڈیو دیکھیں۔",nothingUndo:"واپس کرنے کو کچھ نہیں",vib:"وائبریشن",dailyPz:"آج کا پزل",dailySub:"ہر روز نیا بورڈ · مسلسل {n}",dailyDone:"آج حل ہو گیا ✓ کل دوبارہ آئیں",gallery:"گیلری",galleryNote:"کسی دنیا کے تمام 30 لیول مکمل کریں اور اس کا شاہکار کھولیں۔",lockedArt:"🔒 {w} مکمل کریں",awards:"انعامات",claimed:"✓ وصول",achN:["پہلا قدم","بہتر ہو رہے ہیں","پزل ماسٹر","کمال پسند","وقت کو ہرائیں","جاری رہیں","ہفتے کا ہیرو","دنیا کا مسافر","مدد کی ضرورت نہیں"],achD:["اپنا پہلا لیول حل کریں","10 لیول حل کریں","50 لیول حل کریں","10 لیولز پر 3 ستارے حاصل کریں","5 وقت والے لیول جیتیں","3 دن مسلسل آج کا پزل کھیلیں","7 دن مسلسل آج کا پزل کھیلیں","ایک پوری دنیا مکمل کریں","بغیر اشارے کے وقت والا لیول جیتیں"],langSub:"آپ اسے بعد میں ترتیبات میں بدل سکتے ہیں۔",playTut:"▶ رہنمائی کھیلیں",tipsTitle:"مشورے",tips:["ٹائل پر ٹیپ کریں، یہ چوتھائی چکر گھومے گی۔","جب ٹائل کی تمام بیلیں ساتھ والی ٹائلوں سے جڑ جائیں تو وہ روشن ہو جاتی ہے۔","پھول بیل کا سرا ہیں: یہ صرف ایک طرف سے جڑتے ہیں۔ انہی سے شروع کریں۔","کنارے کی ٹائلیں کبھی بورڈ سے باہر کی طرف نہیں جاتیں۔","کم ٹیپس میں حل کریں اور 3 ستارے پائیں۔","پھنس گئے؟ ہر لیول میں 2 مفت اشارے ہیں۔","ہر پانچواں لیول وقت والا ہے، گھڑی پر نظر رکھیں۔"],
+ langTitle:"اپنی زبان منتخب کریں",undo:"↶ واپس",noCoinsT:"سکے کافی نہیں",hintAdM:"مفت اشارہ لینے کے لیے ایک مختصر ویڈیو دیکھیں۔",skipAdM:"یہ لیول مفت چھوڑنے کے لیے ایک مختصر ویڈیو دیکھیں۔",timeAdM:"30 سیکنڈ مزید لینے کے لیے ایک مختصر ویڈیو دیکھیں۔",watchAdY:"▶ ویڈیو دیکھیں",adNotReady:"ابھی کوئی ویڈیو دستیاب نہیں۔ ایک منٹ بعد دوبارہ کوشش کریں۔",adNoReward:"انعام کے لیے پوری ویڈیو دیکھیں۔",nothingUndo:"واپس کرنے کو کچھ نہیں",vib:"وائبریشن",dailyPz:"آج کا پزل",dailySub:"ہر روز نیا بورڈ · مسلسل {n}",dailyDone:"آج حل ہو گیا ✓ دوبارہ کھیلنے کے لیے تھپتھپائیں",gallery:"گیلری",galleryNote:"کسی دنیا کے تمام 30 لیول مکمل کریں اور اس کا شاہکار کھولیں۔",lockedArt:"🔒 {w} مکمل کریں",awards:"انعامات",claimed:"✓ وصول",achN:["پہلا قدم","بہتر ہو رہے ہیں","پزل ماسٹر","کمال پسند","وقت کو ہرائیں","جاری رہیں","ہفتے کا ہیرو","دنیا کا مسافر","مدد کی ضرورت نہیں"],achD:["اپنا پہلا لیول حل کریں","10 لیول حل کریں","50 لیول حل کریں","10 لیولز پر 3 ستارے حاصل کریں","5 وقت والے لیول جیتیں","3 دن مسلسل آج کا پزل کھیلیں","7 دن مسلسل آج کا پزل کھیلیں","ایک پوری دنیا مکمل کریں","بغیر اشارے کے وقت والا لیول جیتیں"],langSub:"آپ اسے بعد میں ترتیبات میں بدل سکتے ہیں۔",playTut:"▶ رہنمائی کھیلیں",tipsTitle:"مشورے",tips:["ٹائل پر ٹیپ کریں، یہ چوتھائی چکر گھومے گی۔","جب ٹائل کی تمام بیلیں ساتھ والی ٹائلوں سے جڑ جائیں تو وہ روشن ہو جاتی ہے۔","پھول بیل کا سرا ہیں: یہ صرف ایک طرف سے جڑتے ہیں۔ انہی سے شروع کریں۔","کنارے کی ٹائلیں کبھی بورڈ سے باہر کی طرف نہیں جاتیں۔","کم ٹیپس میں حل کریں اور 3 ستارے پائیں۔","پھنس گئے؟ ہر لیول میں 2 مفت اشارے ہیں۔","ہر پانچواں لیول وقت والا ہے، گھڑی پر نظر رکھیں۔"],
  arts:[["پھول پتی","ٹرک آرٹ"],["کاشی کاری","ملتانی نیلی ٹائلیں"],["شاہی جالی","مغل جالی"],["اجرک","سندھی بلاک پرنٹ"],["مہندی","مہندی کے نقش"],["نیون بازار","رات کی روشنیاں"]]},
 ar:{presents:"تقدّم",name:"نقش",artPuzzle:"لغز فني",tagline:"أدِر البلاطات، صِل الأغصان، وأضئ الفن.",
  play:"العب",cont:"متابعة",daily:"المكافأة اليومية",claim:"استلم",worlds:"العوالم",shop:"المتجر",settings:"الإعدادات",home:"⌂ الرئيسية",
@@ -394,7 +394,7 @@ ar:{presents:"تقدّم",name:"نقش",artPuzzle:"لغز فني",tagline:"أد�
  hintsN:"التلميحات",hintsD:"تلميحان مجانيان في كل مستوى، ثم 30 عملة لكل تلميح",skipN:"تخطي مستوى",skipD:"زر التخطي في أي مستوى (80، الصعب 120)",
  noAdsN:"بدون إعلانات ليوم",noAdsD:"العب بدون إعلانات لمدة 24 ساعة",adFreeUntil:"بلا إعلانات حتى {t}",watchN:"شاهد إعلانًا",watchD:"اربح 20 عملة مجانًا",watch:"شاهد",
  plus20:"+20 عملة",bought:"تم الشراء: {n}",resetT:"إعادة ضبط كل شيء؟",resetM:"سيمسح هذا مستوياتك ونجومك وعملاتك على هذا الجهاز.",resetY:"نعم، أعد الضبط",resetDone:"تمت إعادة الضبط",
- langTitle:"اختر لغتك",undo:"↶ تراجع",adNotReady:"لا يوجد فيديو متاح الآن. حاول بعد دقيقة.",adNoReward:"شاهد الفيديو كاملًا للحصول على المكافأة.",nothingUndo:"لا شيء للتراجع",vib:"الاهتزاز",dailyPz:"لغز اليوم",dailySub:"لوحة جديدة كل يوم · سلسلة {n}",dailyDone:"تم الحل اليوم ✓ عُد غدًا",gallery:"المعرض",galleryNote:"أكمل المستويات الثلاثين في عالم لتفتح تحفته.",lockedArt:"🔒 أكمل {w}",awards:"الإنجازات",claimed:"✓ تم",achN:["الخطوة الأولى","تتحسّن","سيّد الألغاز","المتقن","سباق الوقت","على الطريق","بطل الأسبوع","مستكشف العوالم","بلا مساعدة"],achD:["حُلّ مستواك الأول","حُلّ 10 مستويات","حُلّ 50 مستوى","احصل على 3 نجوم في 10 مستويات","اربح 5 مستويات موقوتة","العب لغز اليوم 3 أيام متتالية","العب لغز اليوم 7 أيام متتالية","أكمل عالمًا كاملًا","اربح مستوى موقوتًا بلا تلميحات"],langSub:"يمكنك تغييرها لاحقًا من الإعدادات.",playTut:"▶ العب الشرح",tipsTitle:"نصائح",tips:["انقر على البلاطة لتدور ربع دورة.","تضيء البلاطة عندما تتصل كل أغصانها بالبلاطات المجاورة.","الزهور أطراف الأغصان: تتصل من جهة واحدة فقط. ابدأ بها.","بلاطات الحافة لا تشير أبدًا إلى خارج اللوحة.","حُلّ بنقرات أقل لتحصل على 3 نجوم.","علقت؟ في كل مستوى تلميحان مجانيان.","كل مستوى خامس موقوت، فانتبه للساعة."],
+ langTitle:"اختر لغتك",undo:"↶ تراجع",noCoinsT:"العملات غير كافية",hintAdM:"شاهد فيديو قصيرًا لتحصل على تلميح مجاني.",skipAdM:"شاهد فيديو قصيرًا لتتخطى هذا المستوى مجانًا.",timeAdM:"شاهد فيديو قصيرًا لتحصل على 30 ثانية إضافية.",watchAdY:"▶ شاهد الفيديو",adNotReady:"لا يوجد فيديو متاح الآن. حاول بعد دقيقة.",adNoReward:"شاهد الفيديو كاملًا للحصول على المكافأة.",nothingUndo:"لا شيء للتراجع",vib:"الاهتزاز",dailyPz:"لغز اليوم",dailySub:"لوحة جديدة كل يوم · سلسلة {n}",dailyDone:"تم الحل اليوم ✓ اضغط للعب مجددًا",gallery:"المعرض",galleryNote:"أكمل المستويات الثلاثين في عالم لتفتح تحفته.",lockedArt:"🔒 أكمل {w}",awards:"الإنجازات",claimed:"✓ تم",achN:["الخطوة الأولى","تتحسّن","سيّد الألغاز","المتقن","سباق الوقت","على الطريق","بطل الأسبوع","مستكشف العوالم","بلا مساعدة"],achD:["حُلّ مستواك الأول","حُلّ 10 مستويات","حُلّ 50 مستوى","احصل على 3 نجوم في 10 مستويات","اربح 5 مستويات موقوتة","العب لغز اليوم 3 أيام متتالية","العب لغز اليوم 7 أيام متتالية","أكمل عالمًا كاملًا","اربح مستوى موقوتًا بلا تلميحات"],langSub:"يمكنك تغييرها لاحقًا من الإعدادات.",playTut:"▶ العب الشرح",tipsTitle:"نصائح",tips:["انقر على البلاطة لتدور ربع دورة.","تضيء البلاطة عندما تتصل كل أغصانها بالبلاطات المجاورة.","الزهور أطراف الأغصان: تتصل من جهة واحدة فقط. ابدأ بها.","بلاطات الحافة لا تشير أبدًا إلى خارج اللوحة.","حُلّ بنقرات أقل لتحصل على 3 نجوم.","علقت؟ في كل مستوى تلميحان مجانيان.","كل مستوى خامس موقوت، فانتبه للساعة."],
  arts:[["فول بتي","فن الشاحنات"],["كاشي كاري","بلاط ملتان الأزرق"],["الشبكة الملكية","مشربية مغولية"],["أجرك","طباعة سندية"],["حناء","نقوش الحناء"],["سوق النيون","أضواء المدينة ليلًا"]]}
 };
 let lang="en";
@@ -510,11 +510,11 @@ function showAd(after){
 $("adClose").addEventListener("click",()=>{closeM("mAd");const f=showAd.after;showAd.after=null;f&&f()});
 
 /* ---------- REAL ADS (Google AdMob) ----------
-   These are Google's official TEST ad units. Before release, replace them
-   with your own ad unit IDs from admob.google.com (Apps > Ad units).      */
+   Imaginary Works ad units. The test APK build swaps these for Google's
+   test units automatically (see the GitHub workflow).                    */
 const AD_UNITS={
-  rewarded:"ca-app-pub-3940256099942544/5224354917",
-  interstitial:"ca-app-pub-3940256099942544/1033173712"
+  rewarded:"ca-app-pub-8492279813789325/6402525619",
+  interstitial:"ca-app-pub-8492279813789325/9625107835"
 };
 let adBusy=false,adPending=null,adRewarded=false;const adReady={r:false,i:false};
 const AdMob=plug("AdMob");
@@ -526,6 +526,7 @@ function adFinish(kind){
     if(kind==="r"){adReady.r=false;adLoadR()}else{adReady.i=false;adLoadI()}
     if(!p)return;
     if(p.kind==="i"||adRewarded)p.after&&p.after();else toast(tx("adNoReward"));
+    p.always&&p.always();
   },300);
 }
 async function adInit(){
@@ -542,11 +543,11 @@ async function adInit(){
   }catch(_){}
 }
 /* rewarded: give the prize only when the video was watched */
-function showReward(after){
-  if(!AdMob)return showAd(after);
-  if(!adReady.r||adBusy){toast(tx("adNotReady"));if(!adReady.r)adLoadR();return}
-  adBusy=true;adRewarded=false;adPending={kind:"r",after};
-  AdMob.showRewardVideoAd().catch(()=>{adBusy=false;adPending=null;toast(tx("adNotReady"))});
+function showReward(after,always){
+  if(!AdMob)return showAd(()=>{after&&after();always&&always()});
+  if(!adReady.r||adBusy){toast(tx("adNotReady"));if(!adReady.r)adLoadR();always&&always();return}
+  adBusy=true;adRewarded=false;adPending={kind:"r",after,always};
+  AdMob.showRewardVideoAd().catch(()=>{adBusy=false;adPending=null;toast(tx("adNotReady"));always&&always()});
 }
 /* interstitial: never block the player; if no ad is loaded just continue */
 function showInter(after){
@@ -669,7 +670,7 @@ function win(){
     $("wStars").innerHTML=[1,2,3].map(k=>`<span class="${k<=st?"on":""}">★</span>`).join("");
     $("wMsg").textContent=tx("winMsg",{t:taps,m:minT})+(hintsUsed?tx("hintsUsed",{n:hintsUsed}):"")+(isHard(L)?tx("spare",{s:timeLeft}):"");
     $("wEarn").innerHTML=`<i class="coin"></i> +${lastEarn}${first?"":tx("replayTag")}`;
-    $("wDouble").hidden=false;$("wReplay").hidden=false;$("wNext").textContent=isHard(L+1)?tx("nextHard"):tx("next");
+    $("wDouble").hidden=false;$("wReplay").hidden=false;$("wNext").hidden=false;$("wNext").textContent=isHard(L+1)?tx("nextHard"):tx("next");
     hud();sfx.coin();openM("mWin");
   },850);
 }
@@ -704,19 +705,28 @@ function useHint(){
   turn(i,t);
   return true;
 }
+/* watch a rewarded video instead of paying coins; the level timer pauses while the video plays */
+function adFor(fn){
+  const timed=!!tid;if(timed)stopTimer();
+  showReward(fn,()=>{if(timed&&!done&&!tid&&!$("mFail").classList.contains("on"))tid=setInterval(tick,1000)});
+}
+function askAd(msgKey,fn){ask(tx("noCoinsT"),tx(msgKey),tx("watchAdY"),()=>adFor(fn))}
 $("hint").addEventListener("click",()=>{
   if(done)return;
   if(hintsUsed<FREE_HINTS){useHint();return}
-  ask(tx("needHintT"),tx("needHintM",{n:FREE_HINTS,c:HINT_COST}),tx("needHintY",{c:HINT_COST}),()=>{if(save.coins<HINT_COST){toast(tx("notEnoughAd"));sfx.bad();return}if(spend(HINT_COST))useHint()});
+  if(save.coins<HINT_COST){askAd("hintAdM",()=>{if(!done)useHint()});return}
+  ask(tx("needHintT"),tx("needHintM",{n:FREE_HINTS,c:HINT_COST}),tx("needHintY",{c:HINT_COST}),()=>{if(spend(HINT_COST))useHint()});
 });
 $("reset").addEventListener("click",()=>tut?startTut():build(L,true));
-function doSkip(){const c=skipCost(L);ask(tx("skipT"),tx("skipM",{n:L+1,c}),tx("skipY",{c}),()=>{if(spend(c)){closeM("mFail");save.cur=null;save.top=Math.max(save.top,L+1);store();build(L+1)}})}
+function skipNow(){closeM("mFail");stopTimer();done=true;save.cur=null;save.top=Math.max(save.top,L+1);store();build(L+1)}
+function doSkip(){const c=skipCost(L);if(save.coins<c){askAd("skipAdM",skipNow);return}ask(tx("skipT"),tx("skipM",{n:L+1,c}),tx("skipY",{c}),()=>{if(spend(c)){closeM("mFail");save.cur=null;save.top=Math.max(save.top,L+1);store();build(L+1)}})}
 $("skip").addEventListener("click",doSkip);
 $("wNext").addEventListener("click",()=>{closeM("mWin");if(daily){show("home");return}maybeAd(()=>build(L+1))});
 $("wReplay").addEventListener("click",()=>{closeM("mWin");build(L,true)});
 $("wHome").addEventListener("click",()=>{closeM("mWin");show("home")});
 $("wDouble").addEventListener("click",()=>{closeM("mWin");showReward(()=>{earn(lastEarn);toast(tx("doubled",{n:lastEarn}));$("wDouble").hidden=true;openM("mWin")})});
-$("fMore").addEventListener("click",()=>{if(spend(40)){closeM("mFail");timeLeft=30;extraUsed++;done=false;showTime();keep();tid=setInterval(tick,1000)}});
+function moreTime(){closeM("mFail");timeLeft=30;extraUsed++;done=false;showTime();keep();stopTimer();tid=setInterval(tick,1000)}
+$("fMore").addEventListener("click",()=>{if(save.coins<40){askAd("timeAdM",moreTime);return}if(spend(40))moreTime()});
 $("fRetry").addEventListener("click",()=>{closeM("mFail");build(L,true)});
 $("fSkip").addEventListener("click",doSkip);
 $("fHome").addEventListener("click",()=>{closeM("mFail");show("home")});
@@ -729,7 +739,7 @@ function drawHome(){
   $("heroArt").innerHTML=masks.map((m,i)=>{const ar=ARTS[Math.floor(i/5)%NW];return tileSVG(m,ar,ar.pals[0])}).join("");
   $("playBtn").firstChild.textContent=save.cur?tx("cont"):tx("play");
   const dDone=save.dp.last===today();
-  $("dailyPz").disabled=dDone;$("dailyPzTxt").textContent=dDone?tx("dailyDone"):tx("dailySub",{n:dpStreakNow()});
+  $("dailyPz").classList.toggle("done",dDone);$("dailyPzTxt").textContent=dDone?tx("dailyDone"):tx("dailySub",{n:dpStreakNow()});
   const ready=achReady();$("achBadge").hidden=!ready;$("achBadge").textContent=ready;
   $("playSub").textContent=`${tx("level",{n:nl})} · ${artName(worldOf(nl))}${isHard(nl)?" · "+tx("hard"):""}`;
   const d=save.daily;const t=today();
@@ -821,7 +831,7 @@ function dailyWin(){
     $("wStars").innerHTML=[1,2,3].map(k=>`<span class="${k<=st?"on":""}">★</span>`).join("");
     $("wMsg").textContent=tx("winMsg",{t:taps,m:minT})+" · "+tx("dailySub",{n:streak}).split(" · ").pop();
     $("wEarn").innerHTML=`<i class="coin"></i> +${lastEarn}`;
-    $("wDouble").hidden=!lastEarn;$("wReplay").hidden=true;$("wNext").textContent=tx("homeB");
+    $("wDouble").hidden=!lastEarn;$("wReplay").hidden=true;$("wNext").hidden=true;
     hud();sfx.coin();openM("mWin");
   },850);
 }

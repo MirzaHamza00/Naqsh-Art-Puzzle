@@ -12,9 +12,11 @@ permissions:
   contents: write
 
 env:
-  # AdMob APP ID (not an ad unit ID). This is Google's test app ID.
-  # Replace with your own from admob.google.com > Apps > App settings.
-  ADMOB_APP_ID: ca-app-pub-3940256099942544~3347511713
+  # Real AdMob IDs (Imaginary Works) go into the Play Store bundle.
+  ADMOB_APP_ID: ca-app-pub-8492279813789325~9820548956
+  # The test APK for phones always uses Google's test IDs, so you never
+  # tap your own real ads by accident.
+  TEST_APP_ID: ca-app-pub-3940256099942544~3347511713
 
 jobs:
   build:
@@ -60,9 +62,14 @@ jobs:
         run: |
           chmod +x android/gradlew
           cd android
-          ./gradlew assembleDebug bundleRelease --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../Naqsh-test.apk
+          ./gradlew bundleRelease --no-daemon
           cp app/build/outputs/bundle/release/app-release.aab ../Naqsh-unsigned.aab
+          # switch the test APK to Google's test ads
+          sed -i "s#ca-app-pub-8492279813789325/6402525619#ca-app-pub-3940256099942544/5224354917#; s#ca-app-pub-8492279813789325/9625107835#ca-app-pub-3940256099942544/1033173712#" app/src/main/assets/public/index.html
+          sed -i "s#${ADMOB_APP_ID}#${TEST_APP_ID}#" app/src/main/AndroidManifest.xml
+          grep -c "3940256099942544" app/src/main/assets/public/index.html app/src/main/AndroidManifest.xml
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../Naqsh-test.apk
           grep -ho 'targetSdkVersion="[0-9]*"' app/build/intermediates/merged_manifest/release/*/AndroidManifest.xml app/build/intermediates/merged_manifests/release/*/AndroidManifest.xml 2>/dev/null | head -1 || true
 
       - name: Publish the APK as a release (easy phone download)

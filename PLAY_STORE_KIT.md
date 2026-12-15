@@ -101,7 +101,11 @@ Relax, think, and bring the art back to life.
 - File: `naqsh-upload.jks` · alias `naqsh` · password given in chat
 - Keep 2 backups (e.g. Google Drive + USB). Play App Signing protects the real app key; if this upload key is ever lost, Google can reset it via Play Console support.
 
-## 7. Switching ads from test to real
+## 7. Ads
+
+Real AdMob IDs are in the Play Store bundle. The test APK always uses Google test ads.
+
+### Original setup steps
 
 1. admob.google.com → Add app → Android → "Naqsh: Art Puzzle"
 2. Create two ad units: **Rewarded** and **Interstitial**
