@@ -113,3 +113,28 @@ Real AdMob IDs are in the Play Store bundle. The test APK always uses Google tes
 4. They go in `www/index.html` (`AD_UNITS`) and `.github/workflows/build-apk.yml` (`ADMOB_APP_ID`)
 
 Never tap your own real ads — AdMob can suspend the account.
+
+## 8. Release notes 1.1.0 (closed test)
+
+**en-US**
+- Brighter boards and bigger tiles in every world
+- New: three small tasks every day, with coins
+- New: optional evening reminder for the daily puzzle
+- Soft new sounds and a real winning moment
+- The clock now waits during calls and questions
+- Undo gives the tap back, and fewer ads for new players
+- Send us your feedback from Settings
+
+**ur**
+- ہر دنیا میں روشن بورڈ اور بڑی ٹائلیں
+- نیا: روزانہ تین چھوٹے کام اور سکے
+- نیا: آج کے پزل کی اختیاری یاد دہانی
+- نئی نرم آوازیں اور جیت کا خوبصورت لمحہ
+- کال یا سوال کے دوران گھڑی رک جاتی ہے
+
+**ar**
+- لوحات أوضح وبلاطات أكبر في كل عالم
+- جديد: ثلاث مهام صغيرة كل يوم مع عملات
+- جديد: تذكير مسائي اختياري بلغز اليوم
+- أصوات جديدة هادئة ولحظة فوز جميلة
+- يتوقف الوقت أثناء المكالمات والأسئلة

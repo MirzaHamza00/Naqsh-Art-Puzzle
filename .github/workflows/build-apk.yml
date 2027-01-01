@@ -47,7 +47,8 @@ jobs:
           sed -i -E 's/minSdkVersion = [0-9]+/minSdkVersion = 24/; s/compileSdkVersion = [0-9]+/compileSdkVersion = 36/; s/targetSdkVersion = [0-9]+/targetSdkVersion = 36/' android/variables.gradle
           echo "android.suppressUnsupportedCompileSdk=36" >> android/gradle.properties
           sed -i "s#</application>#    <meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"${ADMOB_APP_ID}\"/>\n    </application>#" android/app/src/main/AndroidManifest.xml
-          sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
+          sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"$(cat VERSION)\"/" android/app/build.gradle
+          cp android-res/ic_stat_naqsh.xml android/app/src/main/res/drawable/
           cat android/variables.gradle
           grep -n "APPLICATION_ID" android/app/src/main/AndroidManifest.xml
           grep -n "versionCode\|versionName" android/app/build.gradle
@@ -62,7 +63,7 @@ jobs:
         run: |
           chmod +x android/gradlew
           cd android
-          ./gradlew bundleRelease --no-daemon
+          for i in 1 2 3; do ./gradlew bundleRelease --no-daemon && ok=1 && break; sleep 20; done; [ -n "${ok:-}" ]
           cp app/build/outputs/bundle/release/app-release.aab ../Naqsh-unsigned.aab
           # switch the test APK to Google's test ads
           sed -i "s#ca-app-pub-8492279813789325/6402525619#ca-app-pub-3940256099942544/5224354917#; s#ca-app-pub-8492279813789325/9625107835#ca-app-pub-3940256099942544/1033173712#" app/src/main/assets/public/index.html
@@ -71,6 +72,32 @@ jobs:
           ./gradlew assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk ../Naqsh-test.apk
           grep -ho 'targetSdkVersion="[0-9]*"' app/build/intermediates/merged_manifest/release/*/AndroidManifest.xml app/build/intermediates/merged_manifests/release/*/AndroidManifest.xml 2>/dev/null | head -1 || true
+
+      - name: Sign the Play Store bundle (only when the signing secrets are set)
+        id: sign
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          PW: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          AL: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          if [ -z "$KS" ] || [ -z "$PW" ] || [ -z "$AL" ]; then echo "signed=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          V=$(cat VERSION)
+          echo "$KS" | base64 -d > upload.jks
+          cp Naqsh-unsigned.aab "Naqsh-$V.aab"
+          jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore upload.jks -storepass "$PW" "Naqsh-$V.aab" "$AL"
+          jarsigner -verify "Naqsh-$V.aab"
+          rm upload.jks
+          echo "signed=yes" >> "$GITHUB_OUTPUT"
+          echo "v=$V" >> "$GITHUB_OUTPUT"
+
+      - name: Attach the signed bundle to a private draft release
+        if: steps.sign.outputs.signed == 'yes'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: release-${{ steps.sign.outputs.v }}-${{ github.run_number }}
+          name: Naqsh ${{ steps.sign.outputs.v }} (Play upload, build ${{ github.run_number }})
+          draft: true
+          files: Naqsh-${{ steps.sign.outputs.v }}.aab
 
       - name: Publish the APK as a release (easy phone download)
         uses: softprops/action-gh-release@v2
